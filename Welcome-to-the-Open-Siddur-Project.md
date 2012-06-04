@@ -36,7 +36,7 @@ Summary of current development status:
 
 This is a free software/open source project.  It makes progress because volunteers put their time into making it work.
 
-The first step to joining the project is joining the [general mailing list] (http://groups.google.com/group/opensiddur-talk/ general mailing list) and/or the [technical mailing list] (http://groups.google.com/group/opensiddur-tech). Let us know who you are and what you are interested in doing.
+The first step to joining the project is joining the [general mailing list] (http://groups.google.com/group/opensiddur-talk/) and/or the [technical mailing list] (http://groups.google.com/group/opensiddur-tech). Let us know who you are and what you are interested in doing.
 
 Tell us about yourself by [filling out our survey] (http://opensiddur.net/join-us/).
 
@@ -50,8 +50,8 @@ For an introduction to coding for the project, see [Intro to hacking].
 
 ## Getting Help
 * Read the [FAQ].
-* Join and email questions to either the [http://groups.google.com/group/opensiddur-talk/ general discussion list] or the [http://groups.google.com/group/opensiddur-tech/ technical discussion list]
-* Talk to us in the IRC developer channel. No one is guaranteed to be there to answer questions. Please see [[IRC]] to join the channel.
+* Join and email questions to either the [general discussion list] (http://groups.google.com/group/opensiddur-talk/) or the [technical discussion list] (http://groups.google.com/group/opensiddur-tech/)
+* Talk to us in the IRC developer channel. No one is guaranteed to be there to answer questions. Please see [IRC] to join the channel.
 * [Contact us] (http://opensiddur.net/contact) via email.
 
 ## Reporting Errors and Bugs
