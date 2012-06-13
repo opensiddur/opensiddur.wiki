@@ -3,7 +3,9 @@ This page contains notes about the installation process for eXist XML db contain
 #Obtaining the source code
 
 The Open Siddur source code is stored in a [repository on Github] (https://github.com/opensiddur/opensiddur). To obtain the source:
- $ git clone git://github.com/opensiddur/opensiddur.git
+```console
+$ git clone git://github.com/opensiddur/opensiddur.git
+```
 Non-committers are given read-only access to the repository. Commit access is granted to those who make code contributions to the project via the discussion list or through contact with the developers. To make local changes, you may fork the project. To push back features, set up a pull request.
 
 Compiling the full source code assumes you have the following programming tools:
@@ -31,33 +33,43 @@ Under Microsoft Windows, you can get a Unix-like development environment from [C
 * lib/saxon
 * lib/absolutize
 
-For example, assuming your OpenSiddur code is in the directory `$SRC`: 
- $ ln -s $SRC/lib/trang /usr/local/bin/trang
+For example, assuming your OpenSiddur code is in the directory `$SRC` and the path directory is `/usr/local/bin`: 
+```console
+$ ln -s $SRC/lib/trang /usr/local/bin/trang
+```
+You may need to have root access (or use `sudo` to gain root access) to write to `/usr/local`.
 
-You may need to have root access (or use sudo to gain root access) to write to /usr/local.
-
-On single-user desktop installations, /usr/local can be made writable to the primary user. If you cannot use /usr/local, then use a bin directory in your home.
+On single-user desktop installations, `/usr/local` can be made writable to the primary user. If you cannot use `/usr/local`, then use a bin directory in your home.
 
 #Installation
 
-We assume that you have downloaded our sources from our git repository. Unless otherwise noted, all commands should be run from the root of the source code branch in your working copy (trunk). All active development is taking place in the master branch.
+We assume that you have downloaded our sources from our git repository. Unless otherwise noted, all commands should be run from the root of the source code branch in your working copy. All active development is taking place in the `master` branch.
 
-If you have trouble, first check the [Troubleshooting] section below.
+If you have trouble, first check the Troubleshooting section below.
 
-By default, the database will install to /usr/local/opensiddur.  To change the destination directory, edit Makefile.local and add a line:
- EXIST_INSTALL_DIR = <your choice of directory>
-
+By default, the database will install to `/usr/local/opensiddur`.  To change the destination directory, edit Makefile.local and add a line:
+```make
+EXIST_INSTALL_DIR = <your choice of directory>
+```
 It is ''recommended'' that you change the default administrative password in Makefile.local, by adding the line:
- ADMINPASSWORD = <your choice of password>
-Also, it is advisable to set the following:
- JAVA_HOME = <location of your JRE>
+```make
+ADMINPASSWORD = <your choice of password>
+```
+Also, it is **required** to set the following:
+```make
+JAVA_HOME = <location of your JRE>
+```
+`JAVA_HOME` should point the location where bin/java is, after all symbolic links have been dereferenced, for example, on Debian Linux for x86-64, it could be `/usr/lib/jvm/java-7-openjdk-amd64`.
 
 To begin the installation, use:
- $ make db-install
+```console
+$ make db-install
+```
 
-To install the Westminster Leningrad Codex Tanach into your database, use
- make db-install-wlc
-Warning: Not supported in version 0.5!
+After installing the database, to install the Westminster Leningrad Codex Tanach into your database, use
+```console
+$ make db-install-wlc
+```
 
 #Running a server (Debian and derivatives)
 
@@ -65,32 +77,50 @@ These instructions should work for Debian, Ubuntu, and other Debian derivatives.
 
 To start eXist at bootup:
 * Make a new user/group for eXist to run as:
- $ sudo /sbin/adduser exist exist
+$ sudo /sbin/adduser exist exist
 * Change ownership of exist to that user (note: changing ownership should be done ''before'' you start the database the first time)
- $ chown -R exist:exist /usr/local/opensiddur
+```console
+$ chown -R exist:exist /usr/local/opensiddur
+```
 * Make the exist group able to read and write all files in eXist:
- $ chmod -R g+rw /usr/local/opensiddur
+```console
+$ chmod -R g+rw /usr/local/opensiddur
+```
 * Edit the wrapper script /usr/local/opensiddur/tools/wrapper/bin/exist.sh to set your RUN_AS_USER
 * Edit the wrapper configuration to set appropriate memory settings. To /usr/local/opensiddur/tools/wrapper/conf/wrapper.conf, add the following line (in the "Java additional parameters" section)
- wrapper.java.additional.6=-Xss16m
+```make
+wrapper.java.additional.6=-Xss16m
+```
 * and edit the line
+```make
  # Maximum Java Heap Size (in MB)
  wrapper.java.maxmemory=128
+```
 to use a higher value, such as 
+```make
  wrapper.java.maxmemory=1024
-* Symbolic link the wrapper script into /etc/init.d
+```
+* Symbolic link the wrapper script into `/etc/init.d`
+```console
  $ ln -s /usr/local/opensiddur/tools/wrapper/bin/exist.sh /etc/init.d/exist
+```
 * Add the wrapper script to /etc/rc?.d using /usr/sbin/update-rc.d
+```console
  /usr/sbin/update-rc.d exist start 20 2 3 4 5 . stop 80 0 1 6 .
-* If you want your user login to be able to modify eXist's configuration, add yourself to the exist group
+```
+* If you want your user login to be able to modify eXist's configuration, add yourself to the `exist` group
 
 #Testing and use
 
 ## Database startup
 Once the installer is complete, the database can be started by running (assuming it's installed at /usr/local/opensiddur):
- /usr/local/opensiddur/bin/startup.sh
+```console
+$ /usr/local/opensiddur/bin/startup.sh
+```
 (or, if you use the startup wrapper:
- /etc/init.d/exist start
+```console
+$ /etc/init.d/exist start
+```
 )
 
 If you can go to:
@@ -108,24 +138,34 @@ Failed tests should be reported on [opensiddur-tech](http://groups.google.com/gr
 The database should always be shut down properly!
 
 The database can be shut down by running:
- /usr/local/opensiddur/bin/shutdown.sh -p ''Your admin password'' -l xmldb:exist://localhost:8080/xmlrpc/db
+```console
+$ /usr/local/opensiddur/bin/shutdown.sh -p ''Your admin password'' -l xmldb:exist://localhost:8080/xmlrpc/db
+```
 The database should be shutdown properly using this command; otherwise, database corruption may result.
 
 If you use the service wrapper, you may shutdown the database using:
- /etc/init.d/exist stop
+```console
+$ /etc/init.d/exist stop
+```
 
 # Uninstalling
 
 To remove the installed database, use:
- make db-uninstall
+```console
+$ make db-uninstall
+```
 
 # Troubleshooting
 
 ##Stack space
 If your server runs out of stack space (you get errors while trying to compile), edit /usr/local/opensiddur/bin/functions.d/eXist-settings.sh and change
+```make
  JAVA_OPTIONS="-Xms128m -Xmx512m -Dfile.encoding=UTF-8";
+```
 to:
+```make
  JAVA_OPTIONS="-Xms128m -Xmx512m -Xss64m -Dfile.encoding=UTF-8";
+```
 in the set_java_options() function (around line 83 in r768).
 
 If you're running out of memory, try -Xmx1024m
@@ -137,20 +177,27 @@ Turn off any Safari Extensions or Greasemonkey scripts that might be injecting c
 
 ##Reinstalling
 In order to do a clean reinstall, you have to remove the entire installation of the database. If you installed your database to /usr/local/opensiddur, use
- $ rm -fr /usr/local/opensiddur
+```console
+$ rm -fr /usr/local/opensiddur
+```
 before re-running 
- $ make clean
- $ make db-install
-
+```console
+$ make clean
+$ make db-install
+```
 make clean will not uninstall an installed copy of the database.
 
 ##eXist build errors after a major upgrade
 
 Try re-checking out eXist. Before running make db-install, run:
- $ rm -fr lib/exist
+```console
+$ rm -fr lib/exist
+```
 
 ##Error creating directory
 
 If you get "ERROR: Could not create directory /usr/local/opensiddur" you can create this directory using standard commands and give yourself permissions:
+```console
  $ sudo mkdir /usr/local/opensiddur
  $ sudo chown $USER /usr/local/opensiddur
+```
