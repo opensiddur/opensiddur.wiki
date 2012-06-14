@@ -1,3 +1,7 @@
+Open Siddur STML is a text markup language derived from [Sacred Texts Markup Language] (http://www.sacred-texts.com/volun.htm) used by the [Internet Sacred Text Archive] (http://sacred-texts.com). It may be used for text transcriptions, though it is being deprecated in favor of alternatives, such as MediaWiki markup in collaboration with [Wikisource] (http://en.wikisource.org).
+
+***
+
 First and foremost, when transcribing text make sure that the text corresponds exactly to what you see in the document image. 
 
 **RULE #1: TRANSCRIBE EXACTLY WHAT YOU SEE.  (NEVER TRANSCRIBE "FROM MEMORY.")**
@@ -107,7 +111,9 @@ All content is divided into files, so the first content command **must** be `fil
 {file "ShortName" "Title"}
 content here
 {/file "ShortName"}
-All files have both a `ShortName` and a `Title`. The `Title` is the human-readable title that will also determine the file name.
+All files have both a `ShortName` and a `Title`. The `Title` is the human-readable title that will also determine the file name in the database, and be displayed as a header. Titles should be monolingual and in the same language as the primary document.
+
+Files may contain any STML tags below, including other `file` tags. If a `file` is declared inside a `file`, it is an indication that the inner file should be included in-place.
 
 **Reviewed section ends here!**
 #Quick reference
