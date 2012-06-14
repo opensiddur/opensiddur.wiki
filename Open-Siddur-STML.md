@@ -25,7 +25,7 @@ When writing tags, be careful about the form of the tag and its proper positioni
 # Header
 The header is now required. You can copy-paste it from here:
 ```
-{stml "Language"}
+{stml "Language" doctype}
 {bibl 
   {title "Full title"}
   {author "Author's Name"}
@@ -47,9 +47,20 @@ The header is now required. You can copy-paste it from here:
   {applies-to "FileShortName1" "FileShortName2"}
 }
 ```
-##Bibliographic information
+##The STML command:
+`doctype` defines the document type of the current transcription: It may be one of: 
+`original` or `translation "TranslationName"`
 
 `Language` is the language code for the main text. Common codes are `en` (English) and `he` (Hebrew).
+
+Examples:
+```
+{stml "he" original} <-- an original document in Hebrew
+{stml "en" translation "Singer"} <--- the "Singer" translation in English
+```
+How to tell which `doctype` to use? If the document is intended to be linked line-by-line or paragraph-by-paragraph to another text, it is a translation. Otherwise, it is original.
+
+##Bibliographic information
 
 Provide only the relevant information. Some books do not have authors or editors. 
 
@@ -87,6 +98,16 @@ Are identifying information about the contributor. Technically, they are all opt
 The system of files and short names is described below under the `file` command. This indicates what files the contributor worked on. Only the highest nesting level needs to be indicated here. Multiple files may be listed.
 
 Each contributor must be listed in a separate `contributor` entry in the header.
+
+#Content
+Content begins just below the header.
+
+All content is divided into files, so the first content command **must** be `file`:
+```
+{file "ShortName" "Title"}
+content here
+{/file "ShortName"}
+All files have both a `ShortName` and a `Title`. The `Title` is the human-readable title that will also determine the file name.
 
 **Reviewed section ends here!**
 #Quick reference
