@@ -124,12 +124,12 @@ $ /etc/init.d/exist start
 )
 
 If you can go to:
-* http://localhost:8080/ and see a directory listing from eXist, eXist is installed correctly and running.
-* http://localhost:8080/code/apps/translit/translit.xql and see a simple transliterator app, XSLTForms is working correctly.
-* http://localhost:8080/api and see an HTML list with API functions, the API is working correctly.
+* <http://localhost:8080/> and see a directory listing from eXist, eXist is installed correctly and running.
+* <http://localhost:8080/code/apps/translit/translit.xql> and see a simple transliterator app, XSLTForms is working correctly.
+* <http://localhost:8080/api> and see an HTML list with API functions, the API is working correctly.
 
 You can run all pre-release API tests by running:
-* http://localhost:8080/code/queries/pre-release-testing.xql 
+* <http://localhost:8080/code/queries/pre-release-testing.xql> 
 
 Failed tests should be reported on [opensiddur-tech](http://groups.google.com/group/opensiddur-tech/).
 
