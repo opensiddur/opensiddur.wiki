@@ -41,11 +41,11 @@ The header is now required. You can copy-paste it from here:
 }
 ```
 
-```Language``` is the language code for the main text. Common codes are `en` (English) and `he` (Hebrew)
+`Language` is the language code for the main text. Common codes are `en` (English) and `he` (Hebrew).
 
 Provide only the relevant information. Some books do not have authors or editors. 
 
-`YYYY` indicates the Gregorian year of publication. If the month is also known
+In `date`, `YYYY` indicates the Gregorian year of publication. If the month of publication is also known from the copyright page, indicate it as `YYYY-MM`.
 
 The edition number (if known) should be written in such a way that it could be appended to the word "edition." For example:
 ```
