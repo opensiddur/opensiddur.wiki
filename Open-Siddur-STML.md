@@ -39,7 +39,15 @@ The header is now required. You can copy-paste it from here:
   {page-ref "url"}
   {page-images "url"}
 }
+{contributor "Handle" 
+  {name "Full Name"}
+  {organization "Organization Name"}
+  {email "address"}
+  {website "url"}
+  {applies-to "FileShortName1" "FileShortName2"}
+}
 ```
+##Bibliographic information
 
 `Language` is the language code for the main text. Common codes are `en` (English) and `he` (Hebrew).
 
@@ -56,9 +64,29 @@ The edition number (if known) should be written in such a way that it could be a
 The `page-images` and `page-ref` commands require that the page scans be uploaded to a public repository. We recommend [Wikimedia Commons] (http://commons.wikimedia.org). For the book, http://commons.wikimedia.org/wiki/File:Singer-Siddur-1915-IA.djvu , the page commands would look like:
 ```
 {page-ref "http://upload.wikimedia.org/wikipedia/commons/7/7b/Singer-Siddur-1915-IA.djvu"}
-{page-images "http://commons.wikimedia.org/w/index.php?title=File%3ASinger-Siddur-1915-IA.djvu&page={$page}"}
+{page-images "http://commons.wikimedia.org/w/index.php?title=File:Singer-Siddur-1915-IA.djvu&page={$page}"}
 ```
 Most of the information was obtained from the "Use this file on the web" button. Note the use of `{$page}` in the `page-images` URL.
+
+##Contributor information
+A contributor is someone who put work into the digitization. For the purposes of STML, every contributor will be assumed to have the role of "transcriber". Authors and editors of externally-derived original works are not "contributors." They are listed in the bibliography section. You (the person reading this document) are likely a contributor. :-) 
+
+`Handle` is a computer-parsable name for the contributor. It could be as simple as `Firstname.Lastname`. If you have a user name in the Open Siddur database, this is your username. If the contributor is only known by an IP address from Wikisource, use a handle like `IP-127.0.0.1`.
+
+```
+{name "Full Name"}
+{organization "Organization Name"}
+{email "address"}
+{website "url"}
+```
+Are identifying information about the contributor. Technically, they are all optional, but if they are known, they can help us contact and give credit to(!) contributors.
+
+```
+{applies-to "FileShortName"...}
+```
+The system of files and short names is described below under the `file` command. This indicates what files the contributor worked on. Only the highest nesting level needs to be indicated here. Multiple files may be listed.
+
+Each contributor must be listed in a separate `contributor` entry in the header.
 
 **Reviewed section ends here!**
 #Quick reference
