@@ -28,10 +28,10 @@ The platform architecture is summarized in the following diagram:
 
 These parts provide format specifications and provide the backbone of the Open Siddur Project's publishing platform.
 
-* **XML Database** : An installation of [eXist] (http://exist-db.org) at jewishliturgy.org, which you may build and mirror (see [Building]). Stores all primary data and acts as an interface to client applications by execution of XQueries through its REST interface.
-* **JLPTEI Specifications** : A [TEI] (http://www.tei-c.org/)-based XML schema for representing liturgical texts. Also includes validation software, written in [TEI ODD] (http://www.tei-c.org/Guidelines/Customization/odds.xml ) and [ISO Schematron] (http://www.schematron.com). The source code is in the `schema` directory.
-* **Transforms** : Conversion programs to translate JLPTEI into output formats, such as XHTML or PDF.  The transform code is stored in git and served off the database. The source code is in the `code/transforms` directory.
-* **REST API** : XQuery APIs that run off the database and can be accessed via the database's REST interface. Provide basic functions for manipulating data in the database and functions that are used frequently by applications. The source code is in the `code/api` directory.
+* **XML Database** : An installation of [eXist] (http://exist-db.org) at <dev.jewishliturgy.org>, which you may build and mirror (see [[Building]]). Stores all primary data and acts as an interface to client applications by execution of XQueries through its REST interface.
+* **JLPTEI Specifications** : A [TEI] (http://www.tei-c.org/)-based XML schema for representing liturgical texts. Also includes validation software, written in [TEI ODD] (http://www.tei-c.org/Guidelines/Customization/odds.xml ) and [ISO Schematron] (http://www.schematron.com). The source code is in the `schema` directory. `make schema` command will generate validatable schemas and schema documentation (such as it is) in the `schema/build` directory of the source.
+* **Transforms** : Conversion programs to translate JLPTEI into output formats, such as XHTML or PDF. The transform code is stored in git and served off the database. The source code is in the `code/transforms` directory.
+* **REST API** : XQuery APIs that run off the database and can be accessed via the database's REST interface. Provide basic functions for manipulating data in the database and functions that are used frequently by applications. The source code and inline documentation is in the `code/api` directory.
 
 # Client applications
 
@@ -43,7 +43,7 @@ The end-user client application should be a user-friendly web interface that can
 * **One-time converters** : If we are given data in a format that is not JLPTEI, but is consistently applied, then it can be converted to JLPTEI directly via one-time-use conversion applications. As we receive more contributed material, the importance of one-time converters will increase. Some existing converters are in the `code/input-conversion` directory.
 
 # Content
-Texts and annotated graphics form the basis of the Open Siddur Project's content.  They are the reason we are writing all the software.  Content falls into the following categories:
+Texts and annotated graphics form the basis of the Open Siddur Project's content.  They are the reason we are writing all the software. Content falls into the following categories:
 
 * **Scanned** documents : Books or manuscripts as images. We are no longer considering storing scanned documents on our own. If you scan a siddur or know of an existing online, free scan and want to assist in bringing it into Open Siddur, let us know. We will likely suggest that you upload it to Wikimedia Commons. We also maintain a list of [[Wanted sources]].
 * **Contributed texts** : These are texts that are original works submitted to us (for now, through <opensiddur.org> )
