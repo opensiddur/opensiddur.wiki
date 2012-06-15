@@ -26,9 +26,74 @@ Below is a summary list of the tags to use for indicating the structure and form
 
 When writing tags, be careful about the form of the tag and its proper positioning.  If a space is shown in the examples, use a space. If not, do not. The automated parsers are not tolerant of errors in the form of tags.
 
-#Quick reference
+#Quick reference by example
 ```
-Show an example of every tag's usage here
+{stml "en" original}
+{bibl 
+  {title "A test of all tags"}
+  {author "Somebody Else"}
+  {editor "Nobody in Particular"}
+  {edition "1st"}
+  {publisher "Worthless Publications"}
+  {place "Nowhere, USA"}
+  {date 2012} 
+  {page-ref "http://worthless.com/books/all_tags_test.djvu"}
+  {page-images "http://worthless.com/books/all_tags_test.djvu?page={$page}"}
+}
+{contributor "Anyone" 
+  {name "Anybody At All"}
+  {organization "Disorganized, Inc."}
+  {email "anybody@disorg.com"}
+  {website "http://does.not.exist"}
+  {applies-to "AllContent"}
+}
+{rem The actual text begins here:}
+{file "AllContent" "The entire example"}
+{p. 1 2}
+{section "Introduction"}
+This is a long book, so it has a {translit he-Latn "mavo" "מָבוֹא"}.
+{p. 2 3}
+{cont} But the pages are very short. Maybe it was written in ~BIG/~
+print instead of $small/$ print?{fr. 1} 
+
+{fn. 1. The book, in fact, has print about {fp. 3 4} the size of a book by Dr\. Seuss.}
+{file "InsideFile" "A file in a file"}
+{p.3 4}
+And now for a gratuitous poem, as we transition to poetry mode:
+
+{poetry}
+{named "Poem"}
+Never has there been
+A Book Quite Like This.
+
+{p. 4 5}
+{named "EndOfPoem"}
+{cont} That had no worthwhile content
+At all.
+{/named "EndOfPoem"}
+{/named "Poem"}
+{/poetry}
+
+{instruct "Loud" Read this section {emph aloud}:}
+What did we say about the {he סֵפֶר}?
+
+{include "Poem"}
+{/instruct "Loud"}
+
+{file "InsideInsideFile" "Another repetition"}
+{p. 5 6}
+{note "JustANote" The following line is pointless verbiage:}
+What was {sic "thait" "that"}?
+{/note "JustANote"}
+{include block "EndOfPoem"}
+
+Oh {dn Lord}! Is this {ref "http://www.example.com" example} still going?
+|Time is \$ and I am wasting time reading it./|
+~hr
+{/file "InsideInsideFile"}
+{/file "InsideFile"}
+For more information on this book, see {pr. 3 "Poem"}.
+{/file "AllContent"}
 ```
 
 # Header
@@ -232,12 +297,15 @@ Generally, if a text section is large enough for a section tag, it should be in 
 If you see a **typographical error** or **misprint** in the original text, mark it with 
 ```
 {sic "Incorrect text" "Correct text"}
-```  
+```
+
 Do not correct or regularize spelling (e.g., do not change American spelling to British spelling or vice versa) using `sic`. If you're not sure if a word is misspelled or using archaic spelling, look it up in a [dictionary] (http://www.webster-dictionary.net/). `sic` should only be used to mark errors that were most likely not deliberate on the part of the original editor. For example, if the original text says:
 ```
 The rain continued alll day.
 ```
+
 then, you should mark it:
+
 ```
 The rain continued {sic "alll" "all"} day.
 ```
