@@ -106,25 +106,104 @@ Each contributor must be listed in a separate `contributor` entry in the header.
 #Content
 Content begins just below the header.
 
+## Files
 All content is divided into files, so the first content command **must** be `file`:
 ```
 {file "ShortName" "Title"}
 content here
 {/file "ShortName"}
+```
 All files have both a `ShortName` and a `Title`. The `Title` is the human-readable title that will also determine the file name in the database, and be displayed as a header. Titles should be monolingual and in the same language as the primary document.
 
 Files may contain any STML tags below, including other `file` tags. If a `file` is declared inside a `file`, it is an indication that the inner file should be included in-place.
 
+Every major division (eg, morning services, afternoon services), minor division (eg, Pesukei D'zimrah, Amidah), and independent unit (eg, piyyut) should be in its own file.
+
+## Prose and Poetry modes
+By default, texts are processed in "prose" mode. In prose mode, single line breaks are insignificant and segmentation is determined by the presence of pausal punctuation (period, comma, semicolon, colon). In "poetry" mode, line breaks are significant and indicate the end of lines of verse. Double line breaks indicate the ends of both paragraphs and verse-line groups.
+
+Example:
+```
+{poetry}
+Happy the man that hath not walked in the counsel of the wicked,
+Nor stood in the way of sinners,
+Nor sat in the seat of the scornful.
+
+But his delight is in the law of the LORD;
+And in His law doth he meditate day and night.
+
+{/poetry}
+```
+
+## Page breaks:
+```
+{p. N S} <-- a page number N, as listed in the text of the book and S, the page image number in the scan
+{p. N} <-- a page number N, as listed in the text of the book (deprecated, please do not use!)
+```
+Each page break command should appear on its own line. 
+
+## Paragraphs
+
+At the end of each typographic paragraph, insert a blank line (the equivalent of pressing enter twice).
+
+If a paragraph continues across a column, do not leave any additional space at the column break.
+
+### Line breaks
+
+It is not necessary to preserve the original line breaks, **unless the original line breaks have semantic meaning, such as the ends of poetic lines.**
+
+In prose texts, removal of line breaks is not required, with the exception of the removal of the break in hyphenated words (see the next rule, below).  **In poetic texts**, where line breaks are significant (the entire book of Psalms, for example), both **retention of significant** line breaks and **removal of insignificant** line breaks are **required**.
+
+###Em-dashes
+Long dashes (—) should be converted into two hyphens (--).
+
+###Broken words and hyphenation
+
+It is **not** necessary to preserve broken words and hyphenation. The lines should be joined together and the hyphen removed.
+
+###Special case: Hyphenation across a page break
+
+If a word is hyphenated across a page break, **do not break up the word.** Leave the entire unbroken word on the page it begins.
+
+There is one **exception** to this rule: If the word has a footnote, which is printed on the second page, the word, the footnote reference, and the footnote should all be on the second page in their entirety.
+
+###Continuation: Special issues for paragraphs that continue across page breaks
+
+Make sure to check the **preceding** page. 
+
+If a new page begins with a paragraph that began on the previous page:
+* For transcribing pages in books with **Hebrew text**, a `{cont}` continuation tag **must be included** at the beginning of the text.
+* For transcribing non-Hebrew books:
+    + if the first word on the page begins with a lowercase letter, no special action is necessary.
+    + If the first word on the page begins with an Uppercase letter or the beginning of a new verse, insert a `{cont}` (continuation) tag just before the first text in the paragraph.
+
+In other words, if the current page **continues** a paragraph from the previous page **and** begins with a capital letter or a new verse, add a `{cont}` (continuation) tag immediately before the first text on your page, and after any verse division commands.
+
+Example:
+```
+{p. 967 967}
+/2:3 {cont} As an apple-tree among the trees of the wood, 
+So is my beloved among the sons. 
+Under its shadow I delighted to sit, 
+And its fruit was sweet to my taste.
+```
+
+###Hyphenation
+
+If the current page ends with a hyphenated word:
+* copy the remainder of the word to your page, and
+* do not leave a hyphenated word cut off between pages.  
+
+The only exception to this rule is when the dangling word has a footnote whose text is on the following page. If it does, remove the word from your page and copy the beginning of the word and its footnote reference to the next page.
+
+###Guide words
+
+Many books put guide words in the last line of a page that indicate the first word in the next column or on the next page. **Do not transcribe guide words.**
+
 **Reviewed section ends here!**
 #Quick reference
 
-## Page breaks:
-* {p. _Book_} a page number, as listed in the text of the book
-* {p. _Book_ _Scan_} a page number as listed in the book, followed by the page number in the scan
-* {cont} used at the beginning of a paragraph to indicate that a paragraph continues from the previous page
 
-## Paragraphs: 
-* Leave a blank line between paragraphs (i.e., press "enter" twice).
 
 ## File breaks:
 * {file "_ShortName_" "_File title_"} The following texts goes into a new file, with the given title
@@ -243,64 +322,6 @@ The page number is the number from the original book.  For example, in the 1917 
 
 See below for [[#Special issues for paragraphs that continue across page breaks|special issues concerning paragraphs that continue across page breaks]].
 
-==Paragraphs==
-
-At the end of each typographic paragraph, insert a blank line (the equivalent of pressing enter twice).
-
-If a paragraph continues across a column, do not leave any additional space at the column break.
-
-===Line breaks===
-
-It is not necessary to preserve the original line breaks, '''unless the original line breaks have semantic meaning, such as the ends of poetic lines.'''
-
-In prose texts, removal of line breaks is not required, with the exception of the removal of the break in hyphenated words (see the next rule, below).  '''In poetic texts''', where line breaks are significant (the entire book of Psalms, for example), both '''retention of significant''' line breaks and '''removal of insignificant''' line breaks are '''required'''.
-
-===Em-dashes===
-
-Long dashes (—) should be converted into two hyphens (--).
-
-===Broken words and hyphenation===
-
-It is '''not''' necessary to preserve broken words and hyphenation.  The lines should be joined together and the hyphen removed.
-
-====Special case: Hyphenation across a page break====
-
-If a word is hyphenated across a page break, '''do not break up the word.'''  Leave the entire unbroken word on the page it begins.  
-
-There is one '''exception''' to this rule: If the word has a footnote, which is printed on the second page, the word, the footnote reference, and the footnote should all be on the second page in their entirety.
-
-===Special issues for paragraphs that continue across page breaks===
-
-Make sure to check the '''preceding''' page. 
-
-If a new page begins with a paragraph that began on the previous page:
-* For transcribing pages in books with '''Hebrew text''', a {cont} continuation tag '''must be included''' at the beginning of the text.
-* For transcribing non-Hebrew books (e.g. the 1917 JPS):
-** if the first word on the page begins with a lowercase letter, no special action is necessary.
-** If the first word on the page begins with an uppercase letter or the beginning of a new verse, insert a 
- {cont} 
-: (continuation) tag just before the first text in the paragraph.
-
-In other words, if the current page '''continues''' a paragraph from the previous page '''and''' begins with a capital letter or a new verse, add a {cont} (continuation) tag immediately before the first text on your page, and before any verse division commands.  
-
-====Hyphenation====
-
-If the current page ends with a hyphenated word:
-* copy the remainder of the word to your page, and
-* do not leave a hyphenated word cut off between pages.  
-
-The only exception to this rule is when the dangling word has a footnote whose text is on the following page.  If it does, remove the word from your page and copy the beginning of the word and its footnote reference to the next page.
-
-Example:
- {p. 967}
- {cont} /2:3 As an apple-tree among the trees of the wood, 
- So is my beloved among the sons. 
- Under its shadow I delighted to sit, 
- And its fruit was sweet to my taste.
-
-====Guide words====
-
-Many books put guide words in the last line of a page that indicate the first word in the next column or on the next page.  '''Do not transcribe guide words.'''  In [[Page:Sefer-Chemdat-Yamim-Chelek-Sheni_0108.jpg|this page]], the two words on the bottom line are guide words.
 
 ===Misprints and Typos===
 
