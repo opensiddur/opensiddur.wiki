@@ -30,70 +30,87 @@ When writing tags, be careful about the form of the tag and its proper positioni
 ```
 {stml "en" original}
 {bibl 
-  {title "A test of all tags"}
-  {author "Somebody Else"}
-  {editor "Nobody in Particular"}
+  {title "The title goes here"}
+  {author "First Author"}
+  {editor "First Editor"}
   {edition "1st"}
-  {publisher "Worthless Publications"}
+  {publisher "Example Publications"}
   {place "Nowhere, USA"}
   {date 2012} 
-  {page-ref "http://worthless.com/books/all_tags_test.djvu"}
-  {page-images "http://worthless.com/books/all_tags_test.djvu?page={$page}"}
+  {page-ref "http://example.com/books/all_tags_test.djvu"}
+  {page-images "http://example.com/books/all_tags_test.djvu?page={$page}"}
 }
-{contributor "Anyone" 
-  {name "Anybody At All"}
+{contributor "Somebody" 
+  {name "Hasa Name"}
   {organization "Disorganized, Inc."}
-  {email "anybody@disorg.com"}
-  {website "http://does.not.exist"}
-  {applies-to "AllContent"}
+  {email "name@disorganization.com"}
+  {website "http://not.exist.com"}
+  {applies-to "BigFile"}
 }
 {rem The actual text begins here:}
-{file "AllContent" "The entire example"}
+{file "BigFile" "The entire example"}
 {p. 1 2}
-{section "Introduction"}
-This is a long book, so it has a {translit he-Latn "mavo" "מָבוֹא"}.
+{section Introduction}
+{named "Beginning"}
+Had this been a larger book, it would have had a {translit he-Latn "mavo" "מָבוֹא"}.
+{/named "Beginning"}
+Instead, it has a page break here.
 {p. 2 3}
-{cont} But the pages are very short. Maybe it was written in ~BIG/~
-print instead of $small/$ print?{fr. 1} 
+{cont} Despite the page break, the cont command makes this sentence in the same paragraph as the previous one.
 
-{fn. 1. The book, in fact, has print about {fp. 3 4} the size of a book by Dr\. Seuss.}
+Many; different, types! of... punctuation -- make. new? segments! 
+
+This is a new paragraph that demonstrates STML formatting features, like
+<i>italics</i>, $small fonts/$, ~BIG FONTS/~, and <small caps>. There is also semantic 
+{emph emphasis} and
+|indentation/|{fr. 1}.
+
+Because of the STML commands, certain characters have to be escaped so this text will
+not appear \$small\/\$ or \~big or \<small caps\>, and it can also have literal \~ twiddles 
+\{and curly braces\} and periods\. that do not end sentences. 
+
+{fn. 1. Many of these formatting features will not be recovered in XML. In print, 
+{fp. 3} this footnote is continued on the next page.}
 {file "InsideFile" "A file in a file"}
-{p.3 4}
-And now for a gratuitous poem, as we transition to poetry mode:
+{p. 3 4}
+Files are allowed inside files.
+
+/1:1 And STML supports numbered Biblical verses. /1:2 In addition
+to the normal types of text.
+
+{named "Repeated"}
+A section of text can be repeated elsewhere.
+{/named "Repeated"}
+
+{include "Repeated"}
 
 {poetry}
-{named "Poem"}
-Never has there been
-A Book Quite Like This.
+While ordinarily 
+single line breaks 
+are not significant.
 
-{p. 4 5}
-{named "EndOfPoem"}
-{cont} That had no worthwhile content
-At all.
-{/named "EndOfPoem"}
-{/named "Poem"}
+In poetry mode,
+they denote broken up verse lines.
+And double line breaks
+denote both paragraphs and line groups.
 {/poetry}
 
-{instruct "Loud" Read this section {emph aloud}:}
-What did we say about the {he סֵפֶר}?
+{instruct "AnInstruction" This section should be read aloud:}
+{he וּצְרִיכִים לִקְרֹא אוֹתוֹ בְּעִבְרִית.}
+{/instruct "AnInstruction"}
 
-{include "Poem"}
-{/instruct "Loud"}
-
-{file "InsideInsideFile" "Another repetition"}
-{p. 5 6}
-{note "JustANote" The following line is pointless verbiage:}
-What was {sic "thait" "that"}?
+{note "JustANote" This note is about the lines until the end note command:}
+This text has a {sic "tpographic" "typographic"} error!
 {/note "JustANote"}
-{include block "EndOfPoem"}
 
-Oh {dn Lord}! Is this {ref "http://www.example.com" example} still going?
-|Time is \$ and I am wasting time reading it./|
+Oh {dn Divinity}! This {ref "http://www.example.com" example is hyperlinked}! 
+
+Followed by a horizontal rule in its own "paragraph."
+
 ~hr
-{/file "InsideInsideFile"}
 {/file "InsideFile"}
-For more information on this book, see {pr. 3 "Poem"}.
-{/file "AllContent"}
+To read this again, go back to page {pr. 1 "Beginning"} or, equivalently {prr. 1 "Beginning"}.
+{/file "BigFile"}
 ```
 
 # Header
