@@ -26,6 +26,11 @@ Below is a summary list of the tags to use for indicating the structure and form
 
 When writing tags, be careful about the form of the tag and its proper positioning.  If a space is shown in the examples, use a space. If not, do not. The automated parsers are not tolerant of errors in the form of tags.
 
+#Quick reference
+```
+Show an example of every tag's usage here
+```
+
 # Header
 The header is now required. You can copy-paste it from here:
 ```
@@ -200,38 +205,58 @@ The only exception to this rule is when the dangling word has a footnote whose t
 
 Many books put guide words in the last line of a page that indicate the first word in the next column or on the next page. **Do not transcribe guide words.**
 
+###Heading and footer lines
+
+Do not transcribe heading lines at the top of a page.
+
+##Remarks
+
+Remarks are notes to other transcribers or encoders.  They contain only human-readable text, and their content is '''ignored''' by automated processing software.
+
+A remark can be added by inserting a `rem` tag on its own line. You may take up as many lines as you need. Example:
+```
+{rem This section has some Hebrew in it and I don't know how to type in Hebrew, 
+can someone else do it? }
+```
+
+##Sections:
+
+Section titles that do not correspond to file breaks should be marked up with:
+```
+{section Section Title}
+```
+Generally, if a text section is large enough for a section tag, it should be in its own file. Exceptions include prose introductory material.
+
+##Misprints and Typos
+
+If you see a **typographical error** or **misprint** in the original text, mark it with 
+```
+{sic "Incorrect text" "Correct text"}
+```  
+Do not correct or regularize spelling (e.g., do not change American spelling to British spelling or vice versa) using `sic`. If you're not sure if a word is misspelled or using archaic spelling, look it up in a [dictionary] (http://www.webster-dictionary.net/). `sic` should only be used to mark errors that were most likely not deliberate on the part of the original editor. For example, if the original text says:
+```
+The rain continued alll day.
+```
+then, you should mark it:
+```
+The rain continued {sic "alll" "all"} day.
+```
+Note that **only** misprints and typographical errors should be indicated as `sic`. Transcription is not the stage to impose corrections on the text from outside sources.
+## Ligatures
+
+Ligatures are typographical single characters that represent more than one letter.  They are a typographical feature only, and require no special transcription.
+
+
 **Reviewed section ends here!**
-#Quick reference
 
-
-
-## File breaks:
-* {file "_ShortName_" "_File title_"} The following texts goes into a new file, with the given title
-* {/file "_ShortName_"} The file named "_ShortName_" ends here. Note: files may be nested.
-
-## Sections:
-* {poetry} sets following text as poetry
-* {prose} sets following text as prose (the default)
-* {section ''Text''} Open a new section, which closes at the beginning of the next section
 * {named "_Name_"} Give a piece of text an internal name for later inclusion
 * {/named "_Name_"} End the named text. Named texts may be nested and overlapping, but may not cross file boundaries. 
-
-## Remarks:
-* {rem _comment_} to make a personal comment to other transcribers. The comment will not be in the resulting transcription
-
-## Credit:
- {contrib ''role'' "''Name1''" ... } to credit a particular transcriber or proofreader at the beginning of a page
-TODO: change this.
 
 ## Instructions:
 * {instruct "_Name_" _text_} Included instructions, which apply to the following text until {/instruct}
 * {/instruct "_Name_"} end application of instructions
 
 ## Internal Reference tags:
-<!--
- {bible "''book chapter:verse1-verse2''" } bible reference
- {bible block "''book chapter:verse1-verse2''"} an extended biblical quote as its own paragraph
--->
 * {include "_UniqueName_"} to include an already named portion by reference
 * {include block "_UniqueName_"} to include an an already named portion as its own paragraph
 
@@ -264,103 +289,12 @@ TODO: change this.
 * |_text_/|  indented text
 * <_text_>   small caps text
 * ~hr      horizontal line
-
 ## Escape Character: 
 * \$, \/, \~, \<, \>, \~, \{, \}   type control characters after a \ (backslash)
+
  
 
 More detailed tag usage and formatting rules are below.
-
-=Tag details=
-
-==Breaking files==
-
-The file tag is used to break up a text into multiple files.  The content after a file tag is included in a file with the given name.  The file tag's syntax is:
- {file "''Title''" "''Filename''"}
-
-The ''Title'' is a human-readable title of the whole file.  The ''Filename'' is a filename that describes the section. (no spaces, please!) Note that the filename should be considered a convenience for the encoder; the same filename may not be used to identify the database resource.
-
-===When files should be split===
-
-Files contain easily identifiable units of information. In many cases, paragraphs or units of small numbers of paragraphs that will likely be identified together are independent files. 
-
-Examples:
-* Each blessing in the Amidah should be contained in its own file. 
-* The Amidah in itself is one file, but it should include its content '''by reference'''.
-* Kiddush, while encompassing more than one paragraph, is an independent unit and should be contained in one file. It may indeed reference other files, each containing other independent units (Blessing over wine, Kiddush paragraph, Havadallah for festivals, etc.)
-
-===Working with file contents===
-
-Each file only contains what is between its starting file tag and the next file tag. In many cases, that will be insufficient to represent what you want. For instance, Shacharit will contain an Amidah, which will in turn contain individual blessings. In that case, to indicate that one contains the other, you must use include (or include block) tags in the containing file. For example:
-
- {file "Morning Prayers" "Shacharit.xml" }
- ... Other includes or text goes here ...
- {include block "Amidah.xml" }
- ... Other includes or text goes here ...
- 
- {file "Standing Prayer" "Amidah.xml" }
- ... Other includes or text goes here ...
- {include block "Avot.xml" }
- ... Other includes or text goes here ... 
- 
- {file "Patriarchs" "Avot.xml" }
- ... Text of the first blessing goes here ...
-
-Note: to include only part of a file instead of the whole thing, see the documentation on the include tag below.
-
-==Header==
-
-Do not transcribe the header line on top of the page.
-
-==Page numbers==
-
-While transcribing printed works, at the '''beginning of each page''', include the code {p. N}, where N is the page number on the scan, on its own line (followed by an enter press). For example:
-
- {p. 1049}
-
-The page number is the number from the original book.  For example, in the 1917 JPS, it is usually at the bottom of the page.  It is '''''not''''' the scan sequence number, which is the number in the page title on the wiki.
-
-See below for [[#Special issues for paragraphs that continue across page breaks|special issues concerning paragraphs that continue across page breaks]].
-
-
-===Misprints and Typos===
-
-If you see a '''typographical error''' or '''misprint''' in the original text, mark it with `{sic "Incorrect text" "Correct text"}`.  Do not correct or regularize spelling (e.g., do not change American spelling to British spelling or vice versa) using sic.  If you're not sure if a word is misspelled or using archaic spelling, look it up in a [http://www.webster-dictionary.net/ dictionary].  sic should only be used to mark errors that were most likely not deliberate on the part of the original editor.  For example, if the original text says:
-
- The rain continued alll day.
-
-then, you should mark it:
-
- The rain continued {sic "alll" "all"} day.
-
-Note that '''only''' misprints and typographical errors should be indicated as sic.  Transcription is not the stage to impose corrections on the text from outside sources.
-
-===Ligatures===
-
-Ligatures are typographical single characters that represent more than one letter.  They are a typographical feature only, and require no special transcription.
-
-
-==Poetry and prose==
-
-If a section of text has a poetic layout (eg, ''piyyutim''), insert a {poetry} tag at the beginning of the text.
-
-Inside the poetic text, insert line breaks at the end of each line, as printed in the book.
-
-At the end of the poem, insert a {prose} tag.
-
-==Section headings==
-
-Section headings must be demarcated by a {section ''title''} tag, where ''title'' is the name of the section as given in the text.
-
-For example:
- {section תפילת שחרית לשבת}
-
-==Remarks==
-
-Remarks are notes to other transcribers or encoders.  They contain only human-readable text, and their content is '''ignored''' by automated processing software.
-
-A remark can be added by inserting a ''rem'' tag on its own line.  You may take up as many lines as you need.  Examples:
- {rem This section has some Hebrew in it and I don't know how to type in Hebrew, can someone else do it? }
 
 ==Instructions and Directions==
 
