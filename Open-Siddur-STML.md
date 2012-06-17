@@ -4,7 +4,7 @@ Until we have a standard MediaWiki macro set or have developed a UI, STML is sti
 
 #General Rules of Transcription
 
-## RULE #1: TRANSCRIBE EXACTLY WHAT YOU SEE.  (NEVER TRANSCRIBE "FROM MEMORY.")**
+## RULE #1: TRANSCRIBE EXACTLY WHAT YOU SEE.  (NEVER TRANSCRIBE "FROM MEMORY.")
 First and foremost, when transcribing text make sure that the text corresponds exactly to what you see in the document image. 
 
 There are a lot of minor textual variants. We need to keep track of which ones come from which historical editions of any particular text, especially when transcribing Jewish liturgy.
@@ -50,8 +50,8 @@ When writing tags, be careful about the form of the tag and its proper positioni
   {website "http://not.exist.com"}
   {applies-to "BigFile"}
 }
-{rem The actual text begins here:}
 {file "BigFile" "The entire example"}
+{rem The actual text begins here:}
 {p. 1 2}
 {section Introduction}
 {named "Beginning"}
