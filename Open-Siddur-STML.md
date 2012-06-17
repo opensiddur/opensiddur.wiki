@@ -230,7 +230,13 @@ Each contributor must be listed in a separate `contributor` entry in the header.
 
 In a number of places in this document, we refer to _ShortName_s. A _ShortName_ is an internal identifier within a document, used to give a human-readable name to a block of text, such as a file or a named section. Each _ShortName_ must be unique within the file. The resulting XML file is not guaranteed to use the same identifier as the _ShortName_, and no reader of the document will ever see the _ShortName_. 
 
-The upshot: When choosing a ShortName, make it short and meaningful to a reader of the STML.
+ShortNames should:
+* Be enclosed in " (double quote) characters
+* Be one word with no spaces. You may use CamelCase to join words, as in `LechaDodiRefrain`.
+* Begin with a letter. They may contain numbers, but they may not begin with a number. 
+* Be unique within the STML file. Two named sections may not have the same name.
+
+The upshot: When choosing a ShortName, make it unique, short and meaningful to a reader of the STML.
 
 ##Remarks
 Syntax:
@@ -499,12 +505,7 @@ If a section of text contains a repeated section, such as a poetic refrain, the 
 {named "ShortName"}
 Text inside the named section
 {/named "ShortName"}
-
-The Name must:
-* Be enclosed in " (double quote) characters
-* Be one word with no spaces. You may use CamelCase to join words, as in `LechaDodiRefrain`.
-* Begin with a letter. It may contain numbers, but it may not begin with a number. 
-* Be unique within the file that will contain it. Two refrains may not have the same name.
+```
 
 In order to reference the named section, such that its text will appear in-place, insert an `include` tag, which may be one of:
 ```text
