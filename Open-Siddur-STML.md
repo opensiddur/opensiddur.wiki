@@ -451,7 +451,7 @@ Place footnotes where they appear at the bottom of the page.  Include the footno
 When you see a reference to a footnote in the text, include a footnote reference using the 
 ```text
 {fr. N}
-``` 
+```
 
 tag, where `N` is number or symbol used in the text.
 
