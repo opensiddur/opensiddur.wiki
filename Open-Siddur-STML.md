@@ -1,10 +1,11 @@
-Open Siddur STML is a text markup language derived from [Sacred Texts Markup Language] (http://www.sacred-texts.com/volun.htm) used by the [Internet Sacred Text Archive] (http://sacred-texts.com). It may be used for text transcriptions, though it is being deprecated in favor of alternatives, such as MediaWiki markup in collaboration with [Wikisource] (http://en.wikisource.org).
+Open Siddur STML is a text markup language derived from [Sacred Texts Markup Language] (http://www.sacred-texts.com/volun.htm) used by the [Internet Sacred Text Archive] (http://sacred-texts.com). It may be used for text transcriptions, though it is being deprecated in favor of alternatives, such as MediaWiki markup in collaboration with [Wikisource] (http://en.wikisource.org). 
 
-***
+Until we have a standard MediaWiki macro set or have developed a UI, STML is still the best way to get data into Open Siddur. 
 
+#General Rules of Transcription
+
+## RULE #1: TRANSCRIBE EXACTLY WHAT YOU SEE.  (NEVER TRANSCRIBE "FROM MEMORY.")**
 First and foremost, when transcribing text make sure that the text corresponds exactly to what you see in the document image. 
-
-**RULE #1: TRANSCRIBE EXACTLY WHAT YOU SEE.  (NEVER TRANSCRIBE "FROM MEMORY.")**
 
 There are a lot of minor textual variants. We need to keep track of which ones come from which historical editions of any particular text, especially when transcribing Jewish liturgy.
 
@@ -12,22 +13,24 @@ All of the English transcriptions begin with text that was automatically recogni
 
 Besides this overarching rule, there are some additional conventions we use to prepare transcriptions for encoding. While we suggest reading all of these rules before beginning your transcription, you can also consult these rules as you transcribe.
 
-Rule #2: Use the most specific tag for the purpose. For example, if you see inline transliteration in _italics_, mark it up using `{translit ...}` instead of just `<i>...</i>`.
+## Rule #2: Use the most specific tag for the purpose. 
+
+For example, if you see inline transliteration in _italics_, mark it up using `{translit ...}` instead of just `<i>...</i>`.
 
 #Tags and Other Formatting Rules
 
 Aside from the text itself, we use a small number of tags, which provides our automated processing software with the very important information on how to structure or format the text.  Most tags are enclosed in curly braces, and use the following syntax:
-```
-{''tag'' ''parameters'' ''text''}.  
+```text
+{tag parameters text}.  
 ```
 (We use curly braces because they are very rarely found in the public domain books we are transcribing.)
 
-Below is a summary list of the tags to use for indicating the structure and format of transcribed text.  More detailed instructions for each tag are included below.
+In the Quick Reference is an example usage of every possible tag or formatting mark. More detailed instructions for each tag are included below.
 
-When writing tags, be careful about the form of the tag and its proper positioning.  If a space is shown in the examples, use a space. If not, do not. The automated parsers are not tolerant of errors in the form of tags.
+When writing tags, be careful about the form of the tag and its proper positioning. If a space is shown in the examples, use a space. If not, do not. The automated parsers are not tolerant of errors in the form of tags.
 
 #Quick reference by example
-```
+```text
 {stml "en" original}
 {bibl 
   {title "The title goes here"}
@@ -113,9 +116,10 @@ To read this again, go back to page {pr. 1 "Beginning"} or, equivalently {prr. 1
 {/file "BigFile"}
 ```
 
-# Header
-The header is now required. You can copy-paste it from here:
-```
+#Detailed Tag Reference
+## Header
+The header is now required as the first part of every STML file. You can copy-paste it from here:
+```text
 {stml "Language" doctype}
 {bibl 
   {title "Full title"}
@@ -138,30 +142,52 @@ The header is now required. You can copy-paste it from here:
   {applies-to "FileShortName1" "FileShortName2"}
 }
 ```
-##The STML command:
-`doctype` defines the document type of the current transcription: It may be one of: 
-`original` or `translation "TranslationName"`
-
-`Language` is the language code for the main text. Common codes are `en` (English) and `he` (Hebrew).
+###The STML command:
+Syntax:
+```text
+{stml "Language" doctype}
+```
 
 Examples:
-```
+```text
 {stml "he" original} <-- an original document in Hebrew
 {stml "en" translation "Singer"} <--- the "Singer" translation in English
 ```
+
+`Language` is the language code for the main text. Common codes are `en` (English) and `he` (Hebrew).
+
+`doctype` defines the document type of the current transcription: It may be one of: 
+`original` or `translation "TranslationName"`
+
 How to tell which `doctype` to use? If the document is intended to be linked line-by-line or paragraph-by-paragraph to another text, it is a translation. Otherwise, it is original.
 
-##Bibliographic information
+###Bibliographic information
+Syntax:
+```text
+{bibl 
+  {title "Full title"}
+  {author "Author's Name"}
+  {author "Second Author's Name"}
+  {editor "Editor's Name"}
+  {editor "Second Editor's Name"}
+  {edition "nth"}
+  {publisher "Publisher's name"}
+  {place "Location, State, Country"}
+  {date YYYY} 
+  {page-ref "url"}
+  {page-images "url"}
+}
+```
 
-Provide only the relevant information. Some books do not have authors or editors. 
-
-In `date`, `YYYY` indicates the Gregorian year of publication. If the month of publication is also known from the copyright page, indicate it as `YYYY-MM`.
+Bibliographic information can usually be found on the book's copyright page. Provide only the relevant information. Some books do not have authors or editors. 
 
 The edition number (if known) should be written in such a way that it could be appended to the word "edition." For example:
 ```
 {edition "1st"}
 {edition "15th"}
 ```
+
+In `date`, `YYYY` indicates the Gregorian year of publication. If the month of publication is also known from the copyright page, indicate it as `YYYY-MM`.
 
 The `page-images` and `page-ref` commands require that the page scans be uploaded to a public repository. We recommend [Wikimedia Commons] (http://commons.wikimedia.org). For the book, http://commons.wikimedia.org/wiki/File:Singer-Siddur-1915-IA.djvu , the page commands would look like:
 ```
@@ -170,43 +196,287 @@ The `page-images` and `page-ref` commands require that the page scans be uploade
 ```
 Most of the information was obtained from the "Use this file on the web" button. Note the use of `{$page}` in the `page-images` URL.
 
-##Contributor information
-A contributor is someone who put work into the digitization. For the purposes of STML, every contributor will be assumed to have the role of "transcriber". Authors and editors of externally-derived original works are not "contributors." They are listed in the bibliography section. You (the person reading this document) are likely a contributor. :-) 
-
-`Handle` is a computer-parsable name for the contributor. It could be as simple as `Firstname.Lastname`. If you have a user name in the Open Siddur database, this is your username. If the contributor is only known by an IP address from Wikisource, use a handle like `IP-127.0.0.1`.
-
+###Contributor information
+Syntax:
+```text
+{contributor "Handle" 
+  {name "Full Name"}
+  {organization "Organization Name"}
+  {email "address"}
+  {website "url"}
+  {applies-to "FileShortName1" "FileShortName2"}
+}
 ```
+A **contributor** is someone who put work into the digitization of the work. For the purposes of STML, every contributor will be assumed to have the role of "transcriber". Authors and editors of externally-derived original works are not "contributors." They are listed in the bibliography section. You (the person reading this document) are likely a contributor. :-) 
+
+`Handle` is a computer-parsable name for the contributor. It could be as simple as `Firstname.Lastname`. If you have a user name in the Open Siddur database, this is your username. If the contributor is only known by an IP address, as might be the case for a contributor from Wikisource or another wiki, use a handle like `IP-127.0.0.1`.
+
+```text
 {name "Full Name"}
 {organization "Organization Name"}
 {email "address"}
 {website "url"}
 ```
-Are identifying information about the contributor. Technically, they are all optional, but if they are known, they can help us contact and give credit to(!) contributors.
+Are identifying information about the contributor. Technically, they are all optional, but if they are known, they can help us contact and give proper credit to(!) contributors.
 
-```
+```text
 {applies-to "FileShortName"...}
 ```
-The system of files and short names is described below under the `file` command. This indicates what files the contributor worked on. Only the highest nesting level needs to be indicated here. Multiple files may be listed.
+The system of files and short names is described below under the `file` command. This command indicates what files the contributor worked on. Multiple files may be listed, separated by spaces, where each file's short name is enclosed in quotes (").
 
 Each contributor must be listed in a separate `contributor` entry in the header.
 
-#Content
+##About ShortNames
+
+In a number of places in this document, we refer to _ShortName_s. A _ShortName_ is an internal identifier within a document, used to give a human-readable name to a block of text, such as a file or a named section. Each _ShortName_ must be unique within the file. The resulting XML file is not guaranteed to use the same identifier as the _ShortName_, and no reader of the document will ever see the _ShortName_. 
+
+The upshot: When choosing a ShortName, make it short and meaningful to a reader of the STML.
+
+##Remarks
+Syntax:
+```text
+{rem comment}
+```
+
+Remarks are notes to other transcribers or encoders.  They contain only human-readable text, and their content is _ignored_ by automated processing software.
+
+A remark can be added by inserting a `rem` tag on its own line. You may take up as many lines as you need. Example:
+```text
+{rem This section has some Hebrew in it and I don't know how to type in Hebrew, 
+can someone else do it? }
+```
+
+Remarks are allowed wherever text is allowed and in the header before `bibl`, between `bibl` and `contributor`, and between `contributor` sections, but not inside `bibl` and `contributor` or before `stml`.
+
+##Content
 Content begins just below the header.
 
-## Files
+### Files
 All content is divided into files, so the first content command **must** be `file`:
 ```
 {file "ShortName" "Title"}
 content here
 {/file "ShortName"}
 ```
-All files have both a `ShortName` and a `Title`. The `Title` is the human-readable title that will also determine the file name in the database, and be displayed as a header. Titles should be monolingual and in the same language as the primary document.
+All files have both a `ShortName` and a `Title`. The `Title` is the human-readable title that will also determine the file name in the database, and be displayed as a header. Titles should be monolingual and in the same language as the primary document (the language that was declared in the `stml` command).
 
-Files may contain any STML tags below, including other `file` tags. If a `file` is declared inside a `file`, it is an indication that the inner file should be included in-place.
+If the text assigns a `Title`, use the title from the text, otherwise use any reasonable title that describes the content.
+
+Files may contain any STML tags below, including other `file` tags. If a `file` is declared inside a `file`, it is an indication that the inner file's content should be included in-place.
 
 Every major division (eg, morning services, afternoon services), minor division (eg, Pesukei D'zimrah, Amidah), and independent unit (eg, piyyut) should be in its own file.
 
-## Prose and Poetry modes
+###Titled sections:
+Syntax:
+```text
+{section Heading}
+```
+
+Generally, if a text section is large enough to warrant a title, it should be in its own file. However, there are exceptions, such as prose introductory material that belongs in one file but is broken up in the source into multiple sections with headings.
+
+The section heading must be a heading line from the text (unlike `file` titles, which may not be).  
+
+The section ends at the next `section` tag or at the end of the file, whichever comes first.
+
+### Page breaks:
+Syntax:
+```text
+{p. N S} <-- a page number N, as listed in the text of the book and S, the page image number in the scan
+{p. N} <-- a page number N, as listed in the text of the book (deprecated, please do not use!)
+```
+Each page break command should appear on its own line. 
+
+If a page break occurs at the end of a `file`, the `p` command should be placed after the `file` command that starts the new file.
+
+### Paragraphs and text
+
+At the end of each typographic paragraph, insert a blank line (the equivalent of pressing enter twice).
+
+If a paragraph continues across a column, do not leave any additional space at the column break.
+
+#### Line breaks
+
+It is not necessary to preserve the original line breaks, **unless the original line breaks have semantic meaning, such as the ends of poetic lines.** (see the `poetry` command below)
+
+In prose texts, removal of line breaks is not required, with the exception of the removal of the break in hyphenated words (see the next rule, below). **In poetic texts**, where line breaks are significant (the entire book of Psalms, for example), both **retention of significant** line breaks and **removal of insignificant** line breaks are **required**.
+
+####Escape characters
+
+Some characters are interpreted as commands. If you need to literally include the character that also names a command, use an escape character (a backslash followed by the character you want to type):
+```text
+\$ \/ \~ \< \> \~ \{ \}  \.
+```
+
+The `\.` escape indicates that the period should not be interpreted as the end of a sentence. Periods in abbrevations should be typed as `\.`.
+
+####Em-dashes
+Long dashes (—) should be converted into two hyphens (--).
+
+####Broken words and hyphenation
+
+It is **not** necessary to preserve broken words and hyphenation. The lines should be joined together and the hyphen removed.
+
+####Special case: Hyphenation across a page break
+
+If a word is hyphenated across a page break, **do not break up the word.** Leave the entire unbroken word on the page it begins.
+
+There is one **exception** to this rule: If the word has a footnote, which is printed on the second page, the word, the footnote reference, and the footnote should all be on the second page in their entirety.
+
+####Continuation: Special issues for paragraphs that continue across page breaks
+
+Make sure to check the **preceding** page. 
+
+If a new page begins with a paragraph that began on the previous page:
+* For transcribing pages in books with **Hebrew text**, a `{cont}` continuation tag **must be included** at the beginning of the text.
+* For transcribing non-Hebrew books:
+    + if the first word on the page begins with a lowercase letter, no special action is necessary.
+    + If the first word on the page begins with an Uppercase letter or the beginning of a new verse, insert a `{cont}` (continuation) tag just before the first text in the paragraph.
+
+In other words, if the current page **continues** a paragraph from the previous page **and** begins with a capital letter or a new verse, add a `{cont}` (continuation) tag immediately before the first text on your page, and before any verse division commands.
+
+Example:
+```
+{p. 967 967}
+{cont} /2:3 As an apple-tree among the trees of the wood, 
+So is my beloved among the sons. 
+Under its shadow I delighted to sit, 
+And its fruit was sweet to my taste.
+```
+
+####Hyphenation
+
+If the current page ends with a hyphenated word:
+* copy the remainder of the word to your page, and
+* do not leave a hyphenated word cut off between pages.  
+
+The only exception to this rule is when the dangling word has a footnote whose text is on the following page. If it does, remove the word from your page and copy the beginning of the word and its footnote reference to the next page.
+
+####Guide words
+
+Many books put guide words in the last line of a page that indicate the first word in the next column or on the next page. **Do not transcribe guide words.**
+
+####Heading and footer lines
+
+Do not transcribe heading lines at the top of a page.
+
+####Misprints and Typos
+
+If you see a **typographical error** or **misprint** in the original text, mark it with 
+```text
+{sic "Incorrect text" "Correct text"}
+```
+
+Do not correct or regularize spelling (e.g., do not change American spelling to British spelling or vice versa) using `sic`. If you're not sure if a word is misspelled or using archaic spelling, look it up in a [dictionary] (http://www.webster-dictionary.net/). `sic` should only be used to mark errors that were most likely not deliberate on the part of the original editor. For example, if the original text says:
+```text
+The rain continued alll day.
+```
+
+then, you should mark it:
+
+```text
+The rain continued {sic "alll" "all"} day.
+```
+Note that **only** misprints and typographical errors should be indicated as `sic`. Transcription is not the stage to impose corrections on the text from outside sources.
+
+####Incidental Hebrew Words
+Syntax:
+```text
+{he טקסט בעברית}
+```
+
+This rule is specific to English texts where Hebrew only appears incidentally, e.g. the 1917 JPS or the Singer Siddur.
+
+Note that if Hebrew and English appear on the same line, the text box may display the characters in the wrong order instead of in the way you typed them. This does not effect the quality of the transcription.  It is a quirk of the way mixed right-to-left and left-to-right texts are displayed by default. Because of it, it may be helpful to transcribe incidental Hebrew after completing the English transcription. Leaving a marker in the text that can be searched for (with ctrl-f or cmd-f), such as {he ***}, can be used as a way to find where the missing Hebrew should be filled in.
+
+You may also transcribe Hebrew on a separate line, since whitespace after the command is insignificant:
+```text
+{he
+טקסט בעברית}
+```
+
+####Incidental Transliterated Words
+Syntax:
+```text
+{translit "LanguageCode" "Text"}
+{translit "LanguageCode" "Text" "Hebrew text"}
+```
+
+If words (other than the Divine Name, see below) are incidentally transliterated in the text that is being transcribed, they should be entered using the `translit` command. 
+
+The `LanguageCode` is the ISO 639-x language code for the transliteration. For Hebrew transliterated into English characters, the language code is he-Latn.
+
+If the correctly and fully voweled Hebrew text of the word is known, you should use the second form of the `translit` command.
+
+Full example:
+```text
+{translit he-Latn "Teshuvah" "תְּשׁוּבָה"}
+```
+
+####Quotations
+Quotations should be begun with a backtick (`) as an open quote mark, and the apostrope (') as a close quote mark, as in this example:
+```text
+`This day is holy unto the {\dn Lord} your God; mourn not, nor weep.'
+```
+
+####The Divine Name
+
+Words representing the Divine Name (such as Lord, Adonai, YHVH) should be entered using the `dn` tag, as in the following example:
+```text
+{dn Lord}
+```
+
+This tag is preferred over formatting-specific commands, such as `CAPITAL LETTERS` or `<small caps>`.
+
+#### Ligatures
+
+Ligatures are typographical single characters that represent more than one letter.  They are a typographical feature only, and require no special transcription.
+
+###Footnotes
+
+Place footnotes where they appear at the bottom of the page.  Include the footnote in a `fn` tag:
+```text
+{fn. N. text}
+```
+
+`N` is the same as the symbol used in the footnote reference. 
+
+####Footnote references
+
+When you see a reference to a footnote in the text, include a footnote reference using the 
+```text
+{fr. N}
+``` 
+tag, where `N` is number or symbol used in the text.
+
+####Footnotes that cross pages
+
+If a footnote crosses a page boundary, insert a footnote page break
+```text
+{fp. N}
+``` 
+tag at the position of the page break inside the footnote. The same rules for hyphenation and continuation apply as for normal page breaks marked up with `p`.
+
+###Inline notes
+Syntax:
+```text
+{note "ShortName" Note text}
+Text to which the note applies 
+{/note "ShortName"}
+
+Commentary notations are marked with the `note` tag. The note references the following block of text, ending at the `/note` tag. Note references cannot cross file boundaries.
+
+The note tag is only used for non-instructional inline notations in the original text. Out of line notations should be marked up using the footnote syntax described above. Instructional notations should be marked up using the `instruct` tag, described below.
+
+###Instructions and Directions
+```text
+{instruct "ShortName" Instructional text here}
+Text to which the instruction applies.
+{/instruct "ShortName"}
+```
+
+Instructional text forms a special type of inline note, and is inserted in-place using the `instruct` tag:
+
+### Prose and Poetry modes
 By default, texts are processed in "prose" mode. In prose mode, single line breaks are insignificant and segmentation is determined by the presence of pausal punctuation (period, comma, semicolon, colon). In "poetry" mode, line breaks are significant and indicate the end of lines of verse. Double line breaks indicate the ends of both paragraphs and verse-line groups.
 
 Example:
@@ -222,382 +492,119 @@ And in His law doth he meditate day and night.
 {/poetry}
 ```
 
-## Page breaks:
-```
-{p. N S} <-- a page number N, as listed in the text of the book and S, the page image number in the scan
-{p. N} <-- a page number N, as listed in the text of the book (deprecated, please do not use!)
-```
-Each page break command should appear on its own line. 
+###Repeated text and refrains
 
-## Paragraphs
-
-At the end of each typographic paragraph, insert a blank line (the equivalent of pressing enter twice).
-
-If a paragraph continues across a column, do not leave any additional space at the column break.
-
-### Line breaks
-
-It is not necessary to preserve the original line breaks, **unless the original line breaks have semantic meaning, such as the ends of poetic lines.**
-
-In prose texts, removal of line breaks is not required, with the exception of the removal of the break in hyphenated words (see the next rule, below).  **In poetic texts**, where line breaks are significant (the entire book of Psalms, for example), both **retention of significant** line breaks and **removal of insignificant** line breaks are **required**.
-
-###Em-dashes
-Long dashes (—) should be converted into two hyphens (--).
-
-###Broken words and hyphenation
-
-It is **not** necessary to preserve broken words and hyphenation. The lines should be joined together and the hyphen removed.
-
-###Special case: Hyphenation across a page break
-
-If a word is hyphenated across a page break, **do not break up the word.** Leave the entire unbroken word on the page it begins.
-
-There is one **exception** to this rule: If the word has a footnote, which is printed on the second page, the word, the footnote reference, and the footnote should all be on the second page in their entirety.
-
-###Continuation: Special issues for paragraphs that continue across page breaks
-
-Make sure to check the **preceding** page. 
-
-If a new page begins with a paragraph that began on the previous page:
-* For transcribing pages in books with **Hebrew text**, a `{cont}` continuation tag **must be included** at the beginning of the text.
-* For transcribing non-Hebrew books:
-    + if the first word on the page begins with a lowercase letter, no special action is necessary.
-    + If the first word on the page begins with an Uppercase letter or the beginning of a new verse, insert a `{cont}` (continuation) tag just before the first text in the paragraph.
-
-In other words, if the current page **continues** a paragraph from the previous page **and** begins with a capital letter or a new verse, add a `{cont}` (continuation) tag immediately before the first text on your page, and after any verse division commands.
-
-Example:
-```
-{p. 967 967}
-/2:3 {cont} As an apple-tree among the trees of the wood, 
-So is my beloved among the sons. 
-Under its shadow I delighted to sit, 
-And its fruit was sweet to my taste.
-```
-
-###Hyphenation
-
-If the current page ends with a hyphenated word:
-* copy the remainder of the word to your page, and
-* do not leave a hyphenated word cut off between pages.  
-
-The only exception to this rule is when the dangling word has a footnote whose text is on the following page. If it does, remove the word from your page and copy the beginning of the word and its footnote reference to the next page.
-
-###Guide words
-
-Many books put guide words in the last line of a page that indicate the first word in the next column or on the next page. **Do not transcribe guide words.**
-
-###Heading and footer lines
-
-Do not transcribe heading lines at the top of a page.
-
-##Remarks
-
-Remarks are notes to other transcribers or encoders.  They contain only human-readable text, and their content is '''ignored''' by automated processing software.
-
-A remark can be added by inserting a `rem` tag on its own line. You may take up as many lines as you need. Example:
-```
-{rem This section has some Hebrew in it and I don't know how to type in Hebrew, 
-can someone else do it? }
-```
-
-##Sections:
-
-Section titles that do not correspond to file breaks should be marked up with:
-```
-{section Section Title}
-```
-Generally, if a text section is large enough for a section tag, it should be in its own file. Exceptions include prose introductory material.
-
-##Misprints and Typos
-
-If you see a **typographical error** or **misprint** in the original text, mark it with 
-```
-{sic "Incorrect text" "Correct text"}
-```
-
-Do not correct or regularize spelling (e.g., do not change American spelling to British spelling or vice versa) using `sic`. If you're not sure if a word is misspelled or using archaic spelling, look it up in a [dictionary] (http://www.webster-dictionary.net/). `sic` should only be used to mark errors that were most likely not deliberate on the part of the original editor. For example, if the original text says:
-```
-The rain continued alll day.
-```
-
-then, you should mark it:
-
-```
-The rain continued {sic "alll" "all"} day.
-```
-Note that **only** misprints and typographical errors should be indicated as `sic`. Transcription is not the stage to impose corrections on the text from outside sources.
-## Ligatures
-
-Ligatures are typographical single characters that represent more than one letter.  They are a typographical feature only, and require no special transcription.
-
-
-**Reviewed section ends here!**
-
-* {named "_Name_"} Give a piece of text an internal name for later inclusion
-* {/named "_Name_"} End the named text. Named texts may be nested and overlapping, but may not cross file boundaries. 
-
-## Instructions:
-* {instruct "_Name_" _text_} Included instructions, which apply to the following text until {/instruct}
-* {/instruct "_Name_"} end application of instructions
-
-## Internal Reference tags:
-* {include "_UniqueName_"} to include an already named portion by reference
-* {include block "_UniqueName_"} to include an an already named portion as its own paragraph
-
-## Note formatting tags:
-* {fr. _Symbol_} reference to a footnote within the text. 
-* {fn. _Symbol_. _Text_} footnote text. The symbol must be page-unique
-* {fp. _Number_} Page break inside footnote
-* {note _Content of note_} Inline notation/comment
-
-## Incidental Hebrew:
-* {he _טקסט בעברית_} Hebrew text found in an English or other translation
-
-## Corrections:
-* {sic "_Incorrect text_" "_Correct text_"} misprints or typos
-
-## Emphasis (in born-digital texts):
-* {emph ''Text''} emphasize text
-
-## Incidental transliteration:
-* {translit _LanguageCode_ "_Text as written_"}
-* {translit _LanguageCode_ "_Text as written_" "_Voweled Hebrew_"}
-
-## Divine Name:
-* {dn _Text_}
-
-## Formatting 
-(only for transcribed texts, not used in originally digital texts):
-* $_text_/$  small text
-* ~_text_/~  large text
-* |_text_/|  indented text
-* <_text_>   small caps text
-* ~hr      horizontal line
-## Escape Character: 
-* \$, \/, \~, \<, \>, \~, \{, \}   type control characters after a \ (backslash)
-
- 
-
-More detailed tag usage and formatting rules are below.
-
-==Instructions and Directions==
-
-Instructional text forms a special type of inline note, and is inserted in-place using the ''instruct'' tag:
-
- {instruct Turn right, then left, .... }
- Remaining text here
-
-==Biblical References==
-
-If the work you are transcribing contains extended quotes from the bible (and is not in itself a bible!), there is no need to retype the text.
-If the biblical quote occurs '''inside''' a paragraph, use the ''bible'' tag.  For example, to insert Psalms 1:1 in-place:
- 
- {bible "Psalms 1:1"}
-
-If the biblical quote occurs as its own paragraph, use the ''bible block'' tag.  To insert the entirety of Genesis 1:
-
- {bible block "Genesis 1"}
-
-The ''bible block'' tags also allow ranges, and common book abbreviations:
-
- {bible block "Genesis 1:1-6"}
- {bible block "Ex. 15:1-16:2"}
-
-Book names should be in English.  Chapter and verse numbers follow the Westminster Leningrad Codex.
-
-'''One''' contiguous biblical range is allowed in each bible command.
-
-==Liturgical References and Refrains==
-
-If a section of text contains a repeated section, such as a poetic refrain, the refrain should be enclosed in a ''named'' tag as follows:
- {named "Name" ... }
+If a section of text contains a repeated section, such as a poetic refrain, the refrain should be enclosed in a `named` tag as follows:
+```text
+{named "ShortName"}
+Text inside the named section
+{/named "ShortName"}
 
 The Name must:
 * Be enclosed in " (double quote) characters
-* Be one word with no spaces.  You may use CamelCase to join words, as in `LechaDodiRefrain`.
-* Begin with a letter.  It may contain numbers, but it may not begin with a number. 
-* Be unique within the file that will contain it.  Two refrains may not have the same name.
+* Be one word with no spaces. You may use CamelCase to join words, as in `LechaDodiRefrain`.
+* Begin with a letter. It may contain numbers, but it may not begin with a number. 
+* Be unique within the file that will contain it. Two refrains may not have the same name.
 
-The text is then entered as usual, as in the following example:
- {named "LechaDodiRefrain" לְכָה דּוֹדִי לִקְרַאת כַּלָּה. פְּנֵי שַׁבָּת נְקַבְּלָה׃}
+In order to reference the named section, such that its text will appear in-place, insert an `include` tag, which may be one of:
+```text
+{include "ShortName" }
+{include block "ShortName" }
+```
 
-In order to reference the named section, insert an {include "#Name" } or {include block "#Name" } tag.  Use ''include'' tags for sections that should be included within the same paragraph.  Use ''include block'' tags for sections that should be their own paragraphs.  You must include the # character before the name!  In the example above, the refrain is included by typing:
- {include block "#LechaDodiRefrain"}
+Use `include` tags for sections that should be included within the same paragraph. Use `include block` tags for sections that should be their own paragraphs. 
 
-If the same poem spans many wiki pages, it is good practice to enter a comment, i.e., ''rem'' tag ({rem ...}) at the top of the following pages saying that they should be encoded together with the previous page.
+###Verse numbers
 
-===Referencing Text from Elsewhere in the Siddur===
+In translations of Biblical text, verses may be assigned using an STML notation: At the **beginning of each verse**, include the chapter and verse number preceded by a slash '/'. See for example, the first 2 verses of the Book of Ruth:
+```text
+/1:1 AND it came to pass in the days when the judges judged, that there was
+a famine in the land. And a certain man of Beth-lehem in Judah went to
+sojourn in the field of Moab, he, and his wife, and his two sons. /1:2 And
+the name of the man was Elimelech, and the name of his wife Naomi, and the
+name of his two sons Mahlon and Chilion, Ephrathites of Beth-lehem in Judah.
+And they came into the field of Moab, and continued there.
+```
+`/1:2` means "Chapter 1, verse 2."
 
-You do not have to retype sections of text that have already been transcribed.  If you know that a section of text has already been transcribed completely, you may reference it inside an ''include'' tag.  (HOW DO YOU FIND THE URI!?)
+The `/chapter:verse` number should be followed by a space.
 
-You need to know the URI of the block to include.  If you don't, what to do?
- {include "Nehemiah001.xml#c1v23"}
- {include block "Nehemiah001.xml"}
+####Chapter numbers
 
-==Assigning Credit==
+It is not necessary to copy the large number indicating a new chapter division. Simply begin a new paragraph (press enter twice) and start the verse numbering for the new chapter.
 
-If the transcription comes from work done by '''someone other than the person logged in,''' credit must be assigned.  Credit is assigned by adding a ''contrib'' tag just before a ''page'' tag (usually, this occurs at the very beginning of a wiki page).  '''Transcriber credit is automatically assigned to logged in users who edit a wiki page.''' However, if you are editing an STML file manually and not importing it through the wiki, you ''must'' add contrib tags manually before each page. Only if the file is from born-digital data that is not broken up by page, place the contrib tags immediately before the file commands.
+###Page references
+Syntax
+```text
+{pr. N}
+{prr. N}
+```
 
-The format of a contrib tag is:
- {contrib role "Name" }
-where role describes why credit is being assigned.  It may be any of:
-* author - the credit is being given for original authorship of the content
-* editor - the credit is being assigned for previous editing
-* transcriber - the credit is being assigned to a transcriber other than the person logged in
+In some books, you will see inline page references. These should be marked up using the `pr` or `prr` commands. `pr` and `prr` are identical, except that `prr` results in the word "page" being inserted before the number while `pr` inserts the number. `N` is the page number in the printed book, not the scan page number.
 
-The Name (which must be enclosed in double quotes, as shown) is the contributor's WikiName, which also serves as the contributor's identifier.  If the contributor does not have a WikiName on our wiki, he/she may be assigned an identifier.  To search for existing contributors' names, see (INSERT LINK HERE) the contributor list viewer. To add a new name, use the [http://shell.jewishliturgy.org:8080/code/apps/contributors/edit.xql contributor list editor].
+###Special Formatting
 
-The ''contrib'' tag is used to assign credit for aspects of our workflow.  It is not used to hold bibliographic information (author, editor) about the work.
+With the exception of Formatting commands are not preserved in the XML.
 
-If more than one person is being assigned credit with the same role on the same block of text, include them all in the same ''contrib'' tag:
- {contrib transcriber "Efraim.feinstein" "Aharon"}
- {p. 5}
-assigns both users Efraim.feinstein and Aharon as transcribers of page 5.
-
-If a single wiki page covers more than one page of transcription broken by a page break tag (see below), the ''contrib'' tag must be repeated immediately before each subsequent page break tag.
-
-==Footnote references==
-
-When you see a '''reference to a footnote''' in the text, include a footnote reference using the `{fr. N}` tag, where N is number or symbol used in the text.
-
-A line with a footnote reference is written as in this example:
- days of {fr. a} Joshua the son of Nun unto
-
-==Footnotes==
-
-Place '''footnotes''' where they appear at the bottom of the page.  Include the footnote in a `{fn. N text}` tag.  N is the same as the symbol used in the footnote reference.  In the example page, the footnote is entered as follows:
- {fn. a. Heb. &lt;I&gt;Jeshua.&lt;/I&gt;}
-
-'''Note the use of the ''I'' tag for italics.'''
-
-===Footnotes that cross pages===
-
-If a footnote crosses a page boundary, insert an `{fp. N}` (footnote page break) tag at the position of the page break.  The same rules for hyphenation apply as for normal page breaks: if a word is hyphenated across a page break, leave the word unhyphenated on the page before the break.
-
-==Commentary notations==
-
-Commentary notations are marked with the `{note text}` tag. The note references the following block of text (verse, paragraph, or line group).
- {note This prayer is attributed to Rabbi Yitzchak Luria, 16th Century c.e.}
-
-The note tag is only used for non-instructional inline notations in the original text. Out of line notations should be marked up using the footnote syntax described above. Instructional notations should be marked up using the instruct tag, also described above.
-
-==Special Formatting==
-
-===Emphasis===
+####Emphasis
 
 Emphasized text is formatted as follows:
+```text
  {emph Emphasized text}
+```
+The `emph` tag is preferred over all other formatting tags if the formatting is clearly intended for emphasis. It is not to be used as a substitute the italics command.
 
-The emph tag is preferred over all other formatting tags if the formatting is clearly intended for emphasis.  It is not to be used as a substitute the italics command.
-
-===Italics===
-
+####Italics
 Italicized text is formatted as follows:
- &lt;I&gt;Italicized text&lt;/I&gt;
+```text
+<I>Italicized text</I>
+<i>Also italicized text</i>
+```
 
-===Small font===
+If the text is italicized because it is transliterated Hebrew, use `translit` instead.
 
+####Small font
 If the text is in a smaller font:
- $Small font text/$
+```text
+$Small font text/$
+```
 
-===Big font===
+####Big font
 
 If the text is in a larger font:
- ~Big font text/~
+```text
+~Big font text/~
+```
 
-===Indented text===
+####Indented text
 
 If the text is indented:
- |indented text/|
+```text
+|indented text/|
+```
 
 (The vertical line is the "pipe character" and it is located as shift+\ on a US keyboard).
 
-===Small caps===
+####Small caps
 Small capital text is formatted as:
- &lt;Small caps&gt;
+```text
+<Small caps>
+```
 
-The one exception to this rule is the word LORD or GOD capitalized in the 1917 JPS.
+The one exception to this rule is the word LORD or GOD, as capitalized in the 1917 JPS. This should be marked up using the more specific `dn`.
 
+####Horizontal Rule
+The horizontal rule is formatted as:
+```text
+~hr
+```
 
-==Translations==
+Note that the horizontal rule is automatically a paragraph break.
 
-Below are a number of conventions to follow when specifically transcribing translated works, for example, Singer's Siddur or the 1917 JPS TaNaKh.
-
-===Canonical Book Titles===
-
-New book names should be separated from the text by two lines.  The Hebrew should be enclosed in a `{he}` tag and the title separated on its own line.  The remainder of the text should be separated by another two lines.  The following shows the title of the book of Nehemiah (on [[Page:38neh_0001-English.jpg]]).  Otherwise, these should be treated as section titles, as shown below:
- 
- them had wives by whom they had children. 
-  
- {section {he נחמיה}
- NEHEMIAH}
- 
- /1:1 The words of Nehemiah the son of Hacaliah
-
-===Verse numbers===
-
-At the '''beginning of each verse''', include the chapter and verse number preceded by a slash '/'. See for example, the first 2 verses of the Book of Ruth:
-
- /1:1 AND it came to pass in the days when the judges judged, that there was
- a famine in the land. And a certain man of Beth-lehem in Judah went to
- sojourn in the field of Moab, he, and his wife, and his two sons. /1:2 And
- the name of the man was Elimelech, and the name of his wife Naomi, and the
- name of his two sons Mahlon and Chilion, Ephrathites of Beth-lehem in Judah.
- And they came into the field of Moab, and continued there.
-
-"/1:2" means "Chapter 1, verse 2."
-
-The /chapter:verse number should be followed by a '''single space'''.
-
-'''Note: For odd numbered pages, the bold number at the top right of the header is the chapter and verse of the last verse contained on the page.  For even numbered pages, the bold number at the top left of the header is the chapter and verse of the first verse contained on the page.'''  (These numbers are useful for figuring out the chapter and verse where your transcription begins, but they should not be transcribed.)
-
-===Chapter numbers===
-
-It is not necessary to copy the large number indicating a new chapter division.  Simply begin a new paragraph (press enter twice) and start the verse numbering for the new chapter.
-
-===Small capitals===
-
-When the original text is formatted in small caps (the word "Lord" in the 1917 JPS), do not indicate the formatting.  Just transcribe it in CAPITAL LETTERS, as in "LORD."
-
-===Incidental Hebrew Words===
-
-This rule is specific to English texts where Hebrew only appears incidentally, e.g. the 1917 JPS.
-Incidental Hebrew text is included inside `{he HEBREW TEXT }`.  These will usually be book titles ([[Transcription_Rules#Book_Titles|see above]]).
-
- {he טקסט בעברית}
-
-Note that if Hebrew and English appear on the same line, the text box may display the characters in the wrong order instead of in the way you typed them.  This does not effect the quality of the transcription.  It is a quirk of the way mixed right-to-left and left-to-right texts are displayed by default.  Because of it, it may be helpful to transcribe incidental Hebrew after completing the English transcription.  Leaving a marker in the text that can be searched for (with ctrl-f or cmd-f), such as {he ***}, can be used as a way to find where the missing Hebrew should be filled in.
-
-===Incidental Transliterated Words===
-
-If words (other than the Divine Name, see below) are incidentally transliterated in the text that is being transcribed, they should be entered using the `translit` command. 
- {translit ''LanguageCode'' "''Text''"}
-
-The ''LanguageCode'' is the ISO 639-x language code for the transliteration. For Hebrew transliterated into English characters, the language code is he-Latn.
-
-If the correctly and fully voweled Hebrew text of the word is known, you should use the second form of the translit command:
- {translit ''LanguageCode'' "''Text''" "''Hebrew text''"}
-
-Full example:
- {translit he-Latn "Teshuvah" "תְּשׁוּבָה"}
-
-===Quotations===
-
-The first verse on the page should be transcribed as follows:
- people, said unto all the people: `This day is holy unto the LORD your God; mourn not, nor weep.'
-
-Note the use of the backtick (`) as an open quote mark, and the apostrope (') as a close quote mark
-
-===The Divine Name===
-
-Words representing the Divine Name (such as Lord, Adonai, YHVH) should be entered using the `dn` tag, as in the following example:
- {dn Lord}
-
-==Proofread Your Work==
+#Proofread Your Work
 
 Although your work will be reviewed in a proofreading stage, you can help greatly by proofreading your work before submitting it. Proofread your own text and correct any errors you see.
 
-==Help Improve this Documentation==
+#Help Improve this Documentation
 
-If you don't understand how to do something or it took you a long time to figure out how to do it, it's probably insufficiently (or incorrectly) documented.  If you know how to correct it, edit and correct the documentation.  If you're not sure, ask the [http://groups.google.com/group/opensiddur-talk mailing list] or file a [http://code.google.com/p/jewishliturgy/issues/list bug report].
+If you don't understand how to do something or it took you a long time to figure out how to do it, it's probably insufficiently (or incorrectly) documented. If you know how to correct it, edit and correct this documentation. If you're not sure, ask the [tech mailing list] (http://groups.google.com/group/opensiddur-tech).
