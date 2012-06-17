@@ -252,7 +252,7 @@ A remark can be added by inserting a `rem` tag on its own line. You may take up 
 can someone else do it? }
 ```
 
-Remarks are allowed wherever text is allowed and in the header before `bibl`, between `bibl` and `contributor`, and between `contributor` sections, but not inside `bibl` and `contributor` or before `stml`.
+Remarks are allowed inside `file` content. Remarks are not allowed in the header.
 
 ##Content
 Content begins just below the header.
