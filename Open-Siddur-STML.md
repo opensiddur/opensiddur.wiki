@@ -452,6 +452,7 @@ When you see a reference to a footnote in the text, include a footnote reference
 ```text
 {fr. N}
 ``` 
+
 tag, where `N` is number or symbol used in the text.
 
 ####Footnotes that cross pages
@@ -460,6 +461,7 @@ If a footnote crosses a page boundary, insert a footnote page break
 ```text
 {fp. N}
 ``` 
+
 tag at the position of the page break inside the footnote. The same rules for hyphenation and continuation apply as for normal page breaks marked up with `p`.
 
 ###Inline notes
@@ -468,6 +470,7 @@ Syntax:
 {note "ShortName" Note text}
 Text to which the note applies 
 {/note "ShortName"}
+```
 
 Commentary notations are marked with the `note` tag. The note references the following block of text, ending at the `/note` tag. Note references cannot cross file boundaries.
 
