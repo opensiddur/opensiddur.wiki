@@ -71,45 +71,6 @@ After installing the database, to install the Westminster Leningrad Codex Tanach
 $ make db-install-wlc
 ```
 
-#Running a server (Debian and derivatives)
-
-These instructions should work for Debian, Ubuntu, and other Debian derivatives. For other Linux systems and Windows, there are other procedures.
-
-To start eXist at bootup:
-* Make a new user/group for eXist to run as:
-$ sudo /sbin/adduser exist exist
-* Change ownership of exist to that user (note: changing ownership should be done ''before'' you start the database the first time)
-```console
-$ chown -R exist:exist /usr/local/opensiddur
-```
-* Make the exist group able to read and write all files in eXist:
-```console
-$ chmod -R g+rw /usr/local/opensiddur
-```
-* Edit the wrapper script /usr/local/opensiddur/tools/wrapper/bin/exist.sh to set your RUN_AS_USER
-* Edit the wrapper configuration to set appropriate memory settings. To /usr/local/opensiddur/tools/wrapper/conf/wrapper.conf, add the following line (in the "Java additional parameters" section)
-```make
-wrapper.java.additional.6=-Xss16m
-```
-* and edit the line
-```make
- # Maximum Java Heap Size (in MB)
- wrapper.java.maxmemory=128
-```
-to use a higher value, such as 
-```make
- wrapper.java.maxmemory=1024
-```
-* Symbolic link the wrapper script into `/etc/init.d`
-```console
- $ ln -s /usr/local/opensiddur/tools/wrapper/bin/exist.sh /etc/init.d/exist
-```
-* Add the wrapper script to /etc/rc?.d using /usr/sbin/update-rc.d
-```console
- /usr/sbin/update-rc.d exist start 20 2 3 4 5 . stop 80 0 1 6 .
-```
-* If you want your user login to be able to modify eXist's configuration, add yourself to the `exist` group
-
 #Testing and use
 
 ## Database startup
@@ -117,11 +78,6 @@ Once the installer is complete, the database can be started by running (assuming
 ```console
 $ /usr/local/opensiddur/bin/startup.sh
 ```
-(or, if you use the startup wrapper:
-```console
-$ /etc/init.d/exist start
-```
-)
 
 If you can go to:
 * <http://localhost:8080/> and see a directory listing from eXist, eXist is installed correctly and running.
@@ -142,11 +98,6 @@ The database can be shut down by running:
 $ /usr/local/opensiddur/bin/shutdown.sh -p ''Your admin password'' -l xmldb:exist://localhost:8080/xmlrpc/db
 ```
 The database should be shutdown properly using this command; otherwise, database corruption may result.
-
-If you use the service wrapper, you may shutdown the database using:
-```console
-$ /etc/init.d/exist stop
-```
 
 # Uninstalling
 
