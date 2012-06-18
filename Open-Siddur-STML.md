@@ -31,7 +31,7 @@ When writing tags, be careful about the form of the tag and its proper positioni
 
 #Quick reference by example
 ```text
-{stml "en" original}
+{stml language "en" license "cc-zero" original}
 {bibl 
   {title "The title goes here"}
   {author "First Author"}
@@ -120,7 +120,7 @@ To read this again, go back to page {pr. 1 "Beginning"} or, equivalently {prr. 1
 ## Header
 The header is now required as the first part of every STML file. You can copy-paste it from here:
 ```text
-{stml "Language" doctype}
+{stml language "Language" license "License" doctype}
 {bibl 
   {title "Full title"}
   {author "Author's Name"}
@@ -145,16 +145,18 @@ The header is now required as the first part of every STML file. You can copy-pa
 ###The STML command:
 Syntax:
 ```text
-{stml "Language" doctype}
+{stml language "Language" license "License" doctype}
 ```
 
 Examples:
 ```text
-{stml "he" original} <-- an original document in Hebrew
-{stml "en" translation "Singer"} <--- the "Singer" translation in English
+{stml language "he" license "cc-by" original} <-- an original document in Hebrew licensed under CC-BY
+{stml language "en" license "cc-zero" translation "Singer"} <--- the "Singer" translation in English licensed under Creative Commons Zero
 ```
 
 `Language` is the language code for the main text. Common codes are `en` (English) and `he` (Hebrew).
+
+`License` may be one of: `cc-zero` [Creative Commons Zero] (http://www.creativecommons.org/publicdomain/zero/1.0), `cc-by` [Creative Commons Attribution 3.0 Unported] (http://www.creativecommons.org/licenses/by/3.0), or `cc-by-sa` [Creative Commons Attribution-ShareAlike 3.0 Unported] (http://www.creativecommons.org/licenses/by-sa/3.0).
 
 `doctype` defines the document type of the current transcription: It may be one of: 
 `original` or `translation "TranslationName"`
