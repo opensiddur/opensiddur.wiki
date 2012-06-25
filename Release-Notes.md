@@ -1,16 +1,20 @@
-#Server version 0.6.1
+#Server version 0.6.2
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]].
-You may also try the demo as a service at http://dev.jewishliturgy.org:8080/api
+You may also try the demo as a service at http://dev.jewishliturgy.org/api
 ##Upgrade path
 Because this is a tech demo release, no upgrade path will be provided. It is recommended that you uninstall, then reinstall the database.
 ##User interfaces
-Version 0.6.1 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql).
+Version 0.6.2 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql).
 ##Supported APIs:
 API documentation is in the source code at `code/api`.
 
-### New in 0.6.1
+### New in 0.6.2
+* Annotation API: annotation data includes notes, interpretive categories, grammatical data, and cross references
+    + Follows the same paradigm as the original data API
+
+### From 0.6.1
 * Bibliographic data editing
     + Follows the same paradigm as the original data API
 * STML conversion service API at http://dev.jewishliturgy.org/api/demo/stml . [[Open Siddur STML]] has been rewritten, with new guidelines. There have also been some improvements to the XSLT and XQuery versions of the [[Grammar parser]], although it is quite slow, particularly on large text files. The conversion API will not (yet) introduce files directly into the database, but the files that are output should be able to be entered into the database (with the exception of annotation files, because the annotation files API will not be in the server until milestone 0.6.2).
