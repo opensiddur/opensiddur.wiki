@@ -18,7 +18,7 @@ Additionally, the platform will preserve and record a chain of metadata for all 
 
 #Summary Diagram
 The platform architecture is summarized in the following diagram:
-**Aharon, please edit me and add back IODiagram.png**
+![Open Siddur Generator ("Builder" Application) diagram](http://opensiddur.org/wp-content/uploads/2010/07/IODiagram.png)
 
 #Infrastructure
 * **Source code repository** : Serves code and documentation
