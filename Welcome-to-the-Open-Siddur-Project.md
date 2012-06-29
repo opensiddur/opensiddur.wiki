@@ -45,8 +45,9 @@ For an introduction to coding for the project, see [Intro to hacking].
 ## Social networking
 * Join and post to the [general email discussion list] (http://groups.google.com/group/opensiddur-talk/)
 * Join and post to the [technical email discussion list] (http://groups.google.com/group/opensiddur-tech/)
-* Follow the [opensiddur feed on Twitter] (http://www.twitter.com/opensiddur).
-* Join our [Facebook group] (http://www.facebook.com/group.php?gid=107922647745).
+* Follow the [opensiddur feed on Twitter] (http://twitter.com/opensiddur).
+* Join our [Facebook group] (https://facebook.com/groups/opensiddur).
+* Like our [Facebook page] (https://facebook.com/opensiddur)
 
 ## Getting Help
 * Read the [FAQ].
