@@ -29,7 +29,7 @@ In the Quick Reference is an example usage of every possible tag or formatting m
 
 When writing tags, be careful about the form of the tag and its proper positioning. If a space is shown in the examples, use a space. If not, do not. The automated parsers are not tolerant of errors in the form of tags.
 
-#Quick reference by example
+#Quick STML reference by example
 ```text
 {stml language "en" license "cc-zero" original}
 {bibl 
