@@ -1,6 +1,11 @@
-Open Siddur STML is a text markup language derived from [Sacred Texts Markup Language] (http://www.sacred-texts.com/volun.htm) used by the [Internet Sacred Text Archive] (http://sacred-texts.com). It may be used for text transcriptions, though it is being deprecated in favor of alternatives, such as MediaWiki markup in collaboration with [Wikisource] (http://en.wikisource.org). 
+#Introduction
 
-Until we have a standard MediaWiki macro set or have developed a UI, STML is still the best way to get data into Open Siddur. 
+A goal of the Open Siddur Project is to serve Jewish liturgy and related work (translations, commentaries, etc.) from a database of freely-licensed and Public Domain content. To this end, we are involved in transcribing this content, proofreading transcriptions, marking-up any additional semantic data, and finally, encoding the work in a format that can be stored and retrieved from our database.
+
+The collaborative transcription, proofreading, and tagging environment for our transcriptions is taking place at Wikisource. We have not yet formalized on a schema for marking-up semantic data using a standard set of Mediawiki tags and templates. Whatever schema we come up with should be an adaptation of the tagging features indicated below for our legacy text markup language, STML.
+
+STRML is a text markup language derived from the [Sacred Texts Markup Language] (http://www.sacred-texts.com/volun.htm) used by the [Internet Sacred Text Archive] (http://sacred-texts.com). STML may still be used for text transcriptions. Until we have a standard MediaWiki macro set or have developed a UI, STML is still the best way to get data into Open Siddur. 
+
 
 #General Rules of Transcription
 
