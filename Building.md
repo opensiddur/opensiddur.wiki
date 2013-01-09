@@ -32,6 +32,7 @@ Under Microsoft Windows, you can get a Unix-like development environment from [C
 * lib/trang
 * lib/saxon
 * lib/absolutize
+* lib/tei/Roma/roma2.sh (to roma2)
 
 For example, assuming your OpenSiddur code is in the directory `$SRC` and the path directory is `/usr/local/bin`: 
 ```console
@@ -40,6 +41,17 @@ $ ln -s $SRC/lib/trang /usr/local/bin/trang
 You may need to have root access (or use `sudo` to gain root access) to write to `/usr/local`.
 
 On single-user desktop installations, `/usr/local` can be made writable to the primary user. If you cannot use `/usr/local`, then use a bin directory in your home.
+
+## Workaround for missing LaTeX
+You can find out if you have a LaTeX installation that includes XeLaTeX by:
+```console
+$ which xelatex
+```
+
+If nothing is returned, then symbolic link $src/lib/fake-xelatex:
+```console
+$ ln -s $SRC/lib/fake-xelatex /usr/local/bin/xelatex
+```
 
 #Installation
 
