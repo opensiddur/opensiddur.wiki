@@ -7,8 +7,9 @@ You may also try the demo as a service at http://dev.jewishliturgy.org/api
 Because this is a tech demo release, no upgrade path will be provided. It is recommended that you uninstall, then reinstall the database.
 
 If you are upgrading pre-0.6.3 existing sources, note that were two changes in one of our dependencies (TEI) that require action on your part:
-1. If you do not have an installation of LaTeX, you need to symbolic link `lib/fake_xelatex` to `/usr/local/bin/xelatex` (or another place in the path). Open Siddur's use of TEI Roma does not currently require LaTeX as a dependency, but TEI Roma checks for its presence anyway and refuses to run if it does not find a `xelatex` executable. 
-1. Roma2 needs to be in the path. Symbolic link `lib/tei/Roma/roma2.sh` into a directory in the path, such as `/usr/local/bin`. 
+
+ 1. If you do not have an installation of LaTeX, you need to symbolic link `lib/fake_xelatex` to `/usr/local/bin/xelatex` (or another place in the path). Open Siddur's use of TEI Roma does not currently require LaTeX as a dependency, but TEI Roma checks for its presence anyway and refuses to run if it does not find a `xelatex` executable. 
+ 1. Roma2 needs to be in the path. Symbolic link `lib/tei/Roma/roma2.sh` into a directory in the path, such as `/usr/local/bin`. 
 
 ##User interfaces
 Version 0.6.3 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql).
