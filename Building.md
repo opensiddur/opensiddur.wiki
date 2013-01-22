@@ -14,9 +14,10 @@ Compiling the full source code assumes you have the following programming tools:
 * [git] (http://git-scm.com/) distributed revision control system. Version 1.7 or above is recommended.
 * [Subversion] (http://subversion.tigris.org) source code management system (svn). Some of our dependencies use subversion. Version 1.6 is recommended. Version 1.7 causes known issues.
 * [GNU make] (http://www.gnu.org/software/make/)
-* A Java Development Kit [from Sun] (http://java.sun.com/javase/downloads/) or [OpenJDK] (http://openjdk.java.net), that supports Java 6, or above. Note that the eXist developers do not support OpenJDK. Most development is done on OpenJDK 7.
+* A Java Development Kit [from Oracle] (http://www.oracle.com/technetwork/java/javase/downloads/index.html) or [OpenJDK] (http://openjdk.java.net), that supports Java 6, or above. Note that the eXist developers do not support OpenJDK (although OpenJDK 7 nearly supported). Most development on Open Siddur is done on OpenJDK 7.
 * [ant] (http://ant.apache.org/) build tool for Java
 * Installing a copy of the database using our installer requires [Python 2.6] (http://www.python.org) or higher.
+* [expect] (http://www.nist.gov/el/msid/expect.cfm) automation tool
 * [libxml2] (http://www.xmlsoft.org/downloads.html) (for xmllint and xsltproc); and a [Perl] (http://www.perl.org/) programming environment are expected to be on most development systems, or are easily downloadable. You will also need the [lxml Python library] (http://lxml.de/index.html#download).
 
 Under most (all?) GNU/Linux distributions, the required utilities that we don't ship are installable as packages from the standard software repositories.
