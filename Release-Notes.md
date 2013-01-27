@@ -20,6 +20,10 @@ API documentation is in the source code at `code/api`.
 * Translation Linkage API: a new API and XML schema for translation linkages/any parallel text.
     + Linkage documents are allowed free text in front and back matter
     + Linkage documents are expected to link text from any two original documents
+* Major code refactor: A lot of repeated API code has been refactored. Many unused files have been removed (although some may return in the future).
+
+#### Known test failure
+* The new reference index module has 1 test failure. It is definitely caused by a bug in eXist, but I do not know yet how to make a test case for it. If you would like to help, send email to opensiddur-tech. The module is unused in this version, so the test failure can be safely ignored.
 
 ### From 0.6.2
 * Annotation API: annotation data includes notes, interpretive categories, grammatical data, and cross references
