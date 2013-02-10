@@ -1,4 +1,4 @@
-#Server version 0.6.3
+#Server version 0.6.4
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]].
@@ -12,9 +12,14 @@ If you are upgrading pre-0.6.3 existing sources, note that were two changes in o
  1. Roma2 needs to be in the path. Symbolic link `lib/tei/Roma/roma2.sh` into a directory in the path, such as `/usr/local/bin`. 
 
 ##User interfaces
-Version 0.6.3 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql).
+Version 0.6.4 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql).
 ##Supported APIs:
 API documentation is in the source code at `code/api`.
+
+### New in 0.6.4
+* Conditional data API: a new API and XML schema for documents that define the expression of conditions when text should be included or excluded.
+* Additional code changes from 0.6.3 to account for changes to the eXist 2.0 function modules APIs.
+* Using git flow for organizing the git repository/source control. 
 
 ### New in 0.6.3
 * Translation Linkage API: a new API and XML schema for translation linkages/any parallel text.
