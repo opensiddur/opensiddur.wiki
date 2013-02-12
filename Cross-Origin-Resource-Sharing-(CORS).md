@@ -3,7 +3,8 @@ CORS is an alternative to JSONP that allows secure cross-origin AJAX requests. S
 For Open Siddur, we are using nginx as a proxy server, routing port 80 to port 8080, which is where eXist is listening.
 
 The nginx site (in the `/etc/nginx/sites-enabled` directory) configuration file is:
-   server {
+
+    server {
         listen   80;
         server_name  dev.jewishliturgy.org;
 
@@ -26,4 +27,4 @@ The nginx site (in the `/etc/nginx/sites-enabled` directory) configuration file 
                 add_header 'Access-Control-Allow-Headers' 'Content-Type,Accept,Authorization,X-HTTP-Method-Override,DNT,X-Mx-ReqToken,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control';
                 add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS, PUT, DELETE';
         }
-   }
+    }
