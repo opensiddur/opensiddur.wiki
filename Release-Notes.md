@@ -18,6 +18,7 @@ API documentation is in the source code at `code/api`. The function documentatio
 
 ### New in 0.6.5
 * Styles API: new API for handling data and metadata for CSS styles. A TEI-like XML document holds the metadata and a JLPTEI-specific j:stylesheet element that holds the data. The format is extensible to other stylesheet languages, eg, if we decide to use XSL-FO in the future.
+* Updated hebmorph to keep updated with upstream.
 
 ### New in 0.6.4
 * Conditional data API: a new API and XML schema for documents that define the expression of conditions when text should be included or excluded.
