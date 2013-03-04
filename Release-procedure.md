@@ -12,3 +12,4 @@ This page describes the pre-release procedure to use before a completed mileston
 1. Finalize goals for the next minor release
 1. Write [[release notes]], announce on [opensiddur-tech] (http://groups.google.com/group/opensiddur-tech)
 1. Update dev.jewishliturgy.org to the newest release
+    1. Update documentation (http://dev.jewishliturgy.org/apps/fundocs) to include all functions; done from the dashboard (http://dev.jewishliturgy.org/apps/dashboard/index.html)
