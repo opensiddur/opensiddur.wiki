@@ -43,7 +43,7 @@ API documentation is in the source code at `code/api`. The function documentatio
 ### From 0.6.1
 * Bibliographic data editing
     + Follows the same paradigm as the original data API
-* STML conversion service API at http://dev.jewishliturgy.org/api/demo/stml . [[Open Siddur STML]] has been rewritten, with new guidelines. There have also been some improvements to the XSLT and XQuery versions of the [[Grammar parser]], although it is quite slow, particularly on large text files. The conversion API will not (yet) introduce files directly into the database, but the files that are output should be able to be entered into the database (with the exception of annotation files, because the annotation files API will not be in the server until milestone 0.6.2).
+* STML conversion service API at http://dev.jewishliturgy.org/api/demo/stml . [https://github.com/opensiddur/opensiddur/wiki/Open-Siddur-Guidelines-for-Transcription Open Siddur STML] has been rewritten, with new guidelines. There have also been some improvements to the XSLT and XQuery versions of the [[Grammar parser]], although it is quite slow, particularly on large text files. The conversion API will not (yet) introduce files directly into the database, but the files that are output should be able to be entered into the database (with the exception of annotation files, because the annotation files API will not be in the server until milestone 0.6.2).
 
 ### From 0.6.0
 * Original data editing, in JLPTEI with concurrent hierarchy layers
