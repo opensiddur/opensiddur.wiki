@@ -20,6 +20,7 @@ API documentation is in the source code at `code/api`. The function documentatio
 ### New in 0.6.6
 
 * Dictionaries API and schema: a new API and schema for dictionaries (word-definition lists). 
+* A longstanding bug, where the REST API would not work correctly under Firefox has now been fixed. This bug in eXist resulted in the transliterator malfunctioning on Firefox.
 * Downgrade of hebmorph: An issue, described on the mailing list [here] (https://groups.google.com/forum/?fromgroups=#!topic/opensiddur-tech/4xkwWJJ-vGI) forced a downgrade of Hebmorph to an older commit. If you know how to handle the issue, please help.
 
 ### New in 0.6.5
