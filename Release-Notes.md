@@ -1,4 +1,4 @@
-#Server version 0.6.5
+#Server version 0.6.6
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]].
@@ -12,10 +12,15 @@ If you are upgrading pre-0.6.4 existing sources, note that were two changes in o
  1. Roma2 needs to be in the path. Symbolic link `lib/tei/Roma/roma2.sh` into a directory in the path, such as `/usr/local/bin`. 
 
 ##User interfaces
-Version 0.6.5 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql). Please help us develop a user interface that supports our feature set.
+Version 0.6.6 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql). Please help us develop a user interface that supports our feature set.
 
 ##Supported APIs:
 API documentation is in the source code at `code/api`. The function documentation is also available online. See below.
+
+### New in 0.6.6
+
+* Dictionaries API and schema: a new API and schema for dictionaries (word-definition lists). 
+* Downgrade of hebmorph: An issue, described on the mailing list [here] (https://groups.google.com/forum/?fromgroups=#!topic/opensiddur-tech/4xkwWJJ-vGI) forced a downgrade of Hebmorph to an older commit. If you know how to handle the issue, please help.
 
 ### New in 0.6.5
 * Styles API: new API for handling data and metadata for CSS styles. A TEI-like XML document holds the metadata and a JLPTEI-specific j:stylesheet element that holds the data. The format is extensible to other stylesheet languages, eg, if we decide to use XSL-FO in the future.
