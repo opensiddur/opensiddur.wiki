@@ -7,7 +7,7 @@ Most comments are in the discussion tab.
 Outline Summary
 
 # Organization of Content
-# User Hierarchy
+# User/Groups
 # User Interface Design Requirements
 
 
@@ -34,15 +34,15 @@ Outline
 ## User groups are comprised of two or more users sharing content and naming their group
 ## New users are encouraged to register upon attempting to save new content or modifications of content
 ### Users may be charged a freemium for maintaining content that is PRIVATE and thus unsharable between users.
-# DEPENDENCIES: User database, Business Plan
+### DEPENDENCIES: User database, Business Plan
 
-## Core Content Group (CCG)
-### "Core Content Group" is an Open Siddur Project group for contributing and correcting core content 
-### CCG members are admitted to the CCG by an Editor-in-chief based on a meritocracy determined by experience and mastery of Open Siddur transcription, proofreading, and editing guidelines
-#### Any non-Pseudonymous Open Siddur user may by admitted to the CCG.
-#### Editor-in-chief's are volunteer positions chosen by majority election lasting one year in term.
-### Adaptations of Core Content by members of the wider "Open Siddur community" are saved in personal databases and do not modify core content.
-## DEPENDENCIES: Community Policy document, Transcription and Editing Guidelines, CCG Admittance Test
+### Core Content Group (CCG)
+#### "Core Content Group" is an Open Siddur Project group for contributing and correcting core content 
+#### CCG members are admitted to the CCG by an Editor-in-chief based on a meritocracy determined by experience and mastery of Open Siddur transcription, proofreading, and editing guidelines
+##### Any non-Pseudonymous Open Siddur user may by admitted to the CCG.
+##### Editor-in-chief's are volunteer positions chosen by majority election lasting one year in term.
+#### Adaptations of Core Content by members of the wider "Open Siddur community" are saved in personal databases and do not modify core content.
+#### DEPENDENCIES: Community Policy document, Transcription and Editing Guidelines, CCG Admittance Test
 
 ## Open Siddur Community (OSC) Content
 ### "OSC content" content is shared from private Open Siddur databases stored on the Open Siddur Server
@@ -54,7 +54,7 @@ Outline
 ### Users are automatically subscribed to access CCG content
 ### All shared content is served with attribution and license information
 ### New edits, additions reported via RSS
-## DEPENDENCIES: Open Siddur Server, Client
+### DEPENDENCIES: Open Siddur Server, Client
 
 
 ## Data Exchange Compatibility with other Databases
@@ -87,7 +87,7 @@ Outline
 #### User prompts for choice of privacy and licensing options for any new work.
 #### User preferences for privacy and licensing for all new work
 #### Users can choose to add/drop friends to share content with
-## DEPENDENCIES: Open Siddur Server, Client
+### DEPENDENCIES: Open Siddur Server, Client
 
 
 ## Rendered Content Output
@@ -98,4 +98,4 @@ Outline
 ### Output formats
 #### Rendered PDF, Ebook
 #### Exportable ODT, Encoded Text, XML
-## Dependencies: Business plan, Storage Space
+### Dependencies: Business plan, Storage Space
