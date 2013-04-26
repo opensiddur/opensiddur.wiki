@@ -2,8 +2,6 @@ The following is a working draft outlining the features of the Open Siddur Clien
 
 =Open Siddur Client User Interface=
 
-Most comments are in the discussion tab.
-
 Outline Summary
 
 # Organization of Content
