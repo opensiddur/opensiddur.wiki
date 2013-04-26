@@ -1,0 +1,101 @@
+The following is a working draft outlining the features of the Open Siddur Client Interface, a web application providing access to the underlying Open Siddur Server architecture. This draft references the "[http://opensiddur.org/development/application-overview/ Application Overview]" posted at opensiddur.org.
+
+=Open Siddur Client User Interface=
+
+Most comments are in the discussion tab.
+
+Outline Summary
+
+# Organization of Content
+# User Hierarchy
+# User Interface Design Requirements
+
+
+Outline
+
+# Organization of Content
+## Core Content
+### "Content" describes liturgy, liturgy-related work. "Content" is synonymous with the term  “ingredients.”
+#### "Liturgy" describes liturgical texts, and instructional text for engaging in ritual praxis. 
+#### "Liturgy-related work" describes direct translations, creative/interpretive translations, commentary, liturgical art, and contextual and semantic metadata of liturgy. 
+##### "Liturgical art" describes linked references to digital audio, video, font, and image files. 
+### "Nusaḥ" refers to specific arrangements of liturgy and their associated liturgy-related work. "Nusaḥ" is synonymous with the term “recipe.” The plural of "Nusaḥ" is "Nusḥaot."
+### "Core content" refers to "Nusḥaot" that are authoritative and whose semantic data has been encoded.
+#### "Authoritative" works are texts that have been proofread against textual witnesses and referenced as such.
+#### "Encoded" content is tagged by section according to the JLP extension of the XML TEI schema.
+### Core content is either in the Public Domain, copyrighted work dedicated to the Public Domain with a Creative Commons Zero License, or copyrighted work shared with a Creative Commons Attribution 2.0 Unported license.
+### Core content automatically has its privacy flag unchecked
+### Core content is shared globally through the Open Siddur Server API, and locally to all Open Siddur users and groups through the Open Siddur Client.
+## DEPENDENCIES: Open Siddur Server, Open Siddur Client
+
+# Users and Groups
+## Users are registered users of the Open Siddur Project
+### Users names may be Pseudonymous
+## User groups are comprised of two or more users sharing content and naming their group
+## New users are encouraged to register upon attempting to save new content or modifications of content
+### Users may be charged a freemium for maintaining content that is PRIVATE and thus unsharable between users.
+# DEPENDENCIES: User database, Business Plan
+
+## Core Content Group (CCG)
+### "Core Content Group" is an Open Siddur Project group for contributing and correcting core content 
+### CCG members are admitted to the CCG by an Editor-in-chief based on a meritocracy determined by experience and mastery of Open Siddur transcription, proofreading, and editing guidelines
+#### Any non-Pseudonymous Open Siddur user may by admitted to the CCG.
+#### Editor-in-chief's are volunteer positions chosen by majority election lasting one year in term.
+### Adaptations of Core Content by members of the wider "Open Siddur community" are saved in personal databases and do not modify core content.
+## DEPENDENCIES: Community Policy document, Transcription and Editing Guidelines, CCG Admittance Test
+
+## Open Siddur Community (OSC) Content
+### "OSC content" content is shared from private Open Siddur databases stored on the Open Siddur Server
+#### Private databases may be shared globally, with select groups, or with select users based on privacy flags
+##### Privacy is set on private databases by default
+#### "Sharing" of non-Public Domain content is dependent on content being licensed with a free-culture license
+##### Sharing with a free culture license is set to CC-BY-SA by default with CC0 and CC-BY options.
+### Users may rearrange "Nusḥaot" recipes, edit core content, and compose new content
+### Users are automatically subscribed to access CCG content
+### All shared content is served with attribution and license information
+### New edits, additions reported via RSS
+## DEPENDENCIES: Open Siddur Server, Client
+
+
+## Data Exchange Compatibility with other Databases
+### Projects importing data must be registered project users
+### Compatible projects may be whitelisted permitting Open Siddur users to link/reference audio, image, video files on those sites.
+## DEPENDENCIES: compatible licensing, open standards, transforms (Wikimedia tags/templates to TEI XML, etc.)
+
+
+# User Interface Design Requirements
+## User Space
+### User space consists of a Wizard (for selecting content), a workspace for composing and manipulating content, and privacy/sharing preferences
+### Basic wizard begins with choice of basic “recipes”
+#### Users can choose on/off specific liturgy related content (translation, commentary, etc.)
+#### Recipes once chosen appear to be nested arrangements of liturgical sections with associated liturgy-related content (by header and/or header+excerpt)
+##### Sections can be rearranged
+##### Sections from other shared recipes can be selected to replace or supplement sections in basic recipes
+##### Lowest level sections are individual liturgical segments.
+###### Clicking on these segments offers a text editing function.
+### User Editing Space
+#### Scope of Editing space restricted to semantic data and association with related ingredients
+#### Editing permits referencing image, audio, or video files that must be uploaded or referenced via whitelist
+### User Layout Space
+#### Scope of layout space is determined by 1) page size for rendered document, 2) style 
+#### Style selection based on metadata (content-type: translation, liturgy, commentary, etc. and source: biblical, talmudic, etc.)
+##### Style determines font, font color, font size, alignment, justification, etc.
+#### Choice of basic layout templates
+##### Modified layout templates stored and shared in user/group databases
+###### modified layout templates may be shared like any other content.
+### User Preferences
+#### User prompts for choice of privacy and licensing options for any new work.
+#### User preferences for privacy and licensing for all new work
+#### Users can choose to add/drop friends to share content with
+## DEPENDENCIES: Open Siddur Server, Client
+
+
+## Rendered Content Output
+### Rendered content is served with options to print-on-demand with partnered services
+### User/Group document libraries contain documents rendered by user/groups
+#### Library can be sorted by license, date of origin, author, name, user-group, community or nusach (and sub-nusach) of origin.
+### Quota space for storage and/or bandwidth above a certain level may be charged for a freemium
+### Output formats
+#### Rendered PDF, Ebook
+#### Exportable ODT, Encoded Text, XML
+## Dependencies: Business plan, Storage Space
