@@ -1,7 +1,5 @@
 The following is a working draft outlining the features of the Open Siddur Client Interface, a web application providing access to the underlying Open Siddur Server architecture. This draft references the "[http://opensiddur.org/development/application-overview/ Application Overview]" posted at opensiddur.org.
 
-=Open Siddur Client User Interface=
-
 Outline Summary
 
 # Organization of Content
