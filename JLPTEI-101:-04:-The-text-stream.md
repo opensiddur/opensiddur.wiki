@@ -4,16 +4,27 @@ An "original text" contains the actual text and its structure from any source: i
 
 In general, documents are organized by parts of the service. Unless they are substantially different, different versions of a prayer from different sources should be combined in the same document. How to do that will be specified in a later tutorial.
 
+The features of an original text are shown, by example, below:
 ```xml
 <tei:TEI 
   xmlns:tei="http://www.tei-c.org/ns/1.0"
   xmlns:j="http://jewishliturgy.org/ns/jlptei/1.0"
+  xml:lang="en"
   >
   <tei:teiHeader>
+```
 
+The full header is as described in [[part 3|JLPTEI 101: 03: File outline]].
+
+```xml
   </tei:teiHeader>
   <tei:text>
     <j:streamText xml:id="stream">
+```
+
+The `j:streamText` element contains a minimally structured stream of text. An `xml:id` attribute is recommended so the entire stream can be referenced externally.
+
+```xml
       <tei:seg xml:id="seg1">This is a segment of text.</tei:seg>
       <tei:seg xml:id="seg2">
         <tei:w xml:id="seg2w1">A</tei:w>
@@ -27,6 +38,11 @@ In general, documents are organized by parts of the service. Unless they are sub
         <tei:w xml:id="seg2w9">punctuation</tei:w>
         <tei:pc xml:id="seg2pc10">.</tei:pc>
       </tei:seg>
+```
+
+The segment (`tei:seg`) is the basic unit of text in Open Siddur. Splitting text into segments is something of an art. In general, one segment should contain a minimal unit of meaningful text, which may be as small as one word. It will only rarely exceed ten words. In the biblical text, which is parsed into segments automatically according to its cantillation, the average number of words per segment is 3.4. The 25th percentile is 3 and the 75th percentile is 4.  
+
+```xml
       <tei:seg xml:id="seg3">
         This segment has a choice between
         <tei:choice>
@@ -35,6 +51,11 @@ In general, documents are organized by parts of the service. Unless they are sub
         </tei:choice>
         .
       </tei:seg>
+```
+
+Segments may contain small units of structure, such as different options for read/written, as appears in Tanach, represented by the `j:read` and `j:written` children of the `tei:choice` element.
+
+```xml
       <tei:ptr xml:id="ptr1" target="#seg5"/>
       <tei:ptr xml:id="ptr2" target="#range(seg3,seg5)"/>
       <tei:ptr xml:id="ptr3" target="/data/original/Genesis%201#seg7"/>
