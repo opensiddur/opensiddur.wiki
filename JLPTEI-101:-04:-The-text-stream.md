@@ -42,6 +42,8 @@ The `j:streamText` element contains a minimally structured stream of text. An `x
 
 The segment (`tei:seg`) is the basic unit of text in Open Siddur. Splitting text into segments is something of an art. In general, one segment should contain a minimal unit of meaningful text, which may be as small as one word. It will only rarely exceed ten words. In the biblical text, which is parsed into segments automatically according to its cantillation, the average number of words per segment is 3.4. The 25th percentile is 3 and the 75th percentile is 4.  
 
+An `xml:id` attribute is required for all elements that are children of `j:streamText`, to assure that the elements can be referenced internally and externally. 
+
 ```xml
       <tei:seg xml:id="seg3">
         This segment has a choice between
@@ -60,7 +62,23 @@ Segments may contain small units of structure, such as different options for rea
       <tei:ptr xml:id="ptr2" target="#range(seg3,seg5)"/>
       <tei:ptr xml:id="ptr3" target="/data/original/Genesis%201#seg7"/>
       <tei:ptr xml:id="ptr3" target="/data/original/Genesis%201#range(seg10,seg30)"/>
+```
+
+The `tei:ptr` element indicates that text from another location should be transcluded at its position. Four examples are provided here. 
+
+In the first, a segment from the same file (the segment with `xml:id="seg5"`) is transcluded, such that its text will appear at that location. 
+
+In the second, a `range` reference is made to indicate that the text and structure from `seg3` to `seg5`, inclusive should be included at that location. 
+
+The third and fourth references are external references to other documents. The reference must be a valid URI, so, for example, spaces and other special characters must be escaped (eg, the space is `%20`). The paths to the other documents are the API paths without the `/api` prefix.
+
+```xml
       <tei:milestone xml:id="ms1"/>
+```
+
+The `tei:milestone` element marks a position with its `xml:id` attribute and contains no text. It is recommended, but not required, that range references be anchored at milestone positions. 
+
+```xml
     </j:streamText>
   </tei:text>
 </tei:TEI>
