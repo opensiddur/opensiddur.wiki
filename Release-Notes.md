@@ -1,4 +1,4 @@
-#Server version 0.6.6
+#Server version 0.7.0
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]].
@@ -12,10 +12,22 @@ If you are upgrading pre-0.6.4 existing sources, note that were two changes in o
  1. Roma2 needs to be in the path. Symbolic link `lib/tei/Roma/roma2.sh` into a directory in the path, such as `/usr/local/bin`. 
 
 ##User interfaces
-Version 0.6.6 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql). Please help us develop a user interface that supports our feature set.
+Version 0.7.0 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql). Please help us develop a user interface that supports our feature set. A current plan for a minimum viable product is [here] (https://groups.google.com/d/msg/opensiddur-tech/___0uLyi38w/ElFdtkHr5joJ). We need your help to make it happen faster!
 
 ##Supported APIs:
 API documentation is in the source code at `code/api`. The function documentation is also available online. See below.
+
+### New in 0.7.0
+
+* The original texts API at `/api/data/original` supports a number of new outputs for the resource `$name`:
+    * `/api/data/original/$name/flat` returns an XML structure with concurrent hierarchies flattened
+    * `/api/data/original/$name/combined?transclude=false` returns an XML structure with concurrent hierarchies combined into one XML hierarchy and no other resources transcluded
+    * `/api/data/original/$name/combined?transclude=true` returns an XML structure with concurrent hierarchies combined into one XML hierarchy and other resources that are referenced are transcluded in place
+    * Calling `/api/data/original/$name/combined?transclude=true` with an `Accept` header that requests `application/xhtml+xml` or `text/html` (at a higher priority than `application/xml` or 'text/xml`) returns an HTML5 version of the combined hierarchies. 
+
+Note that these transformations do take a considerable amount of time, particularly if `transclude=true` is used. The results are aggressively cached, so future calls that require the same documents will not require as long of a wait.
+
+A future version will schedule caching of resources when they  time. 
 
 ### New in 0.6.6
 
