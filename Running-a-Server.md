@@ -14,7 +14,7 @@ $ chmod -R g+rw /usr/local/opensiddur
 * Edit the wrapper script /usr/local/opensiddur/tools/wrapper/bin/exist.sh to set your RUN_AS_USER
 * Edit the wrapper configuration to set appropriate memory settings. To /usr/local/opensiddur/tools/wrapper/conf/wrapper.conf, add the following line (in the "Java additional parameters" section)
 ```make
-wrapper.java.additional.6=-Xss16m
+wrapper.java.additional.7=-Xss16m
 ```
 * and edit the line
 ```make
@@ -25,6 +25,11 @@ to use a higher value, such as
 ```make
  wrapper.java.maxmemory=1024
 ```
+* Also add the following line in the `Timeouts` section, to avoid premature timeout at startup:
+```make
+wrapper.startup.timeout=600
+```
+
 * Symbolic link the wrapper script into `/etc/init.d`
 ```console
  $ ln -s /usr/local/opensiddur/tools/wrapper/bin/exist.sh /etc/init.d/exist
