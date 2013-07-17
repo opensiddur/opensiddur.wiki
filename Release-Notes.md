@@ -23,11 +23,11 @@ API documentation is in the source code at `code/api`. The function documentatio
     * `/api/data/original/$name/flat` returns an XML structure with concurrent hierarchies flattened
     * `/api/data/original/$name/combined?transclude=false` returns an XML structure with concurrent hierarchies combined into one XML hierarchy and no other resources transcluded
     * `/api/data/original/$name/combined?transclude=true` returns an XML structure with concurrent hierarchies combined into one XML hierarchy and other resources that are referenced are transcluded in place
-    * Calling `/api/data/original/$name/combined?transclude=true` with an `Accept` header that requests `application/xhtml+xml` or `text/html` (at a higher priority than `application/xml` or 'text/xml`) returns an HTML5 version of the combined hierarchies. 
+    * Calling `/api/data/original/$name/combined?transclude=true` with an `Accept` header that requests `application/xhtml+xml` or `text/html` (at a higher priority than `application/xml` or 'text/xml`) should return an HTML5 version of the combined hierarchies, however, due to [an incomplete feature in eXist-db](http://sourceforge.net/mailarchive/message.php?msg_id=30646766), a temporary (and otherwise undocumented) API is being provided at `/api/data/original/$name/html` for HTML output. 
 
 Note that these transformations do take a considerable amount of time, particularly if `transclude=true` is used. The results are aggressively cached, so future calls that require the same documents will not require as long of a wait.
 
-A future version will schedule caching of resources when they  time. 
+A future version will schedule caching of resources at save time. 
 
 ### New in 0.6.6
 
