@@ -1,4 +1,4 @@
-The contributor definition file is *required* as a way to claim responsibility (or blame?) for work on Open Siddur texts. They are stored in the `/user` collection in the database, and accessed via the [`/api/user`] (http://dev.jewishliturgy.org/api/user) REST API. 
+The contributor definition file is *required* as a way to claim responsibility (or blame?) for work on Open Siddur texts. They are stored in the `/data/user` collection in the database, and accessed via the [`/api/user`] (http://dev.jewishliturgy.org/api/user) REST API. 
 
 An example of the format is:
 
