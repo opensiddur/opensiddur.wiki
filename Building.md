@@ -10,15 +10,10 @@ Non-committers are given read-only access to the repository. Commit access is gr
 
 Compiling the full source code assumes you have the following programming tools:
 * Basic UNIX utilities that are usually in the binutils package (cp, rm, a shell)
-* [rsync] (http://rsync.samba.org/) incremental file transfer application
 * [git] (http://git-scm.com/) distributed revision control system. Version 1.7 or above is recommended.
-* [Subversion] (http://subversion.tigris.org) source code management system (svn). Some of our dependencies use subversion. Version 1.6 is recommended. Version 1.7 causes known issues.
-* [GNU make] (http://www.gnu.org/software/make/)
 * A Java Development Kit [from Oracle] (http://www.oracle.com/technetwork/java/javase/downloads/index.html) or [OpenJDK] (http://openjdk.java.net), that supports Java 6, or above. OpenJDK 7 is recommended, and most development on Open Siddur is done on OpenJDK 7.
 * [ant] (http://ant.apache.org/) build tool for Java
-* Installing a copy of the database using our installer requires [Python 2.6] (http://www.python.org) or higher.
-* [expect] (http://www.nist.gov/el/msid/expect.cfm) automation tool
-* [libxml2] (http://www.xmlsoft.org/downloads.html) (for xmllint and xsltproc); and a [Perl] (http://www.perl.org/) programming environment are expected to be on most development systems, or are easily downloadable. You will also need the [lxml Python library] (http://lxml.de/index.html#download).
+* [libxml2] (http://www.xmlsoft.org/downloads.html) (for xmllint and xsltproc); and a [Perl] (http://www.perl.org/) programming environment are expected to be on most development systems, or are easily downloadable. 
 
 Under most (all?) GNU/Linux distributions, the required utilities that we don't ship are installable as packages from the standard software repositories.
 
@@ -56,33 +51,33 @@ $ ln -s $SRC/lib/fake-xelatex /usr/local/bin/xelatex
 
 #Installation
 
-We assume that you have downloaded our sources from our git repository. Unless otherwise noted, all commands should be run from the root of the source code branch in your working copy. All active development is taking place in the `master` branch.
+We assume that you have downloaded our sources from our git repository. Unless otherwise noted, all commands should be run from the root of the source code branch in your working copy. All active development is taking place in the `develop` branch. The last released copy is included in the `master` branch.
 
 If you have trouble, first check the Troubleshooting section below.
 
-By default, the database will install to `/usr/local/opensiddur`.  To change the destination directory, edit Makefile.local and add a line:
-```make
-EXIST_INSTALL_DIR = <your choice of directory>
+Make a copy of `build.properties` and call it `local.build.properties`, then edit the file:
+```console
+installdir=/usr/local/opensiddur
+max.memory=2048
+cache.size=256
+adminpassword=Password
 ```
-It is ''recommended'' that you change the default administrative password in Makefile.local, by adding the line:
-```make
-ADMINPASSWORD = <your choice of password>
-```
-Also, it is **required** to set the following:
-```make
-JAVA_HOME = <location of your JRE>
-```
-`JAVA_HOME` should point the location where bin/java is, after all symbolic links have been dereferenced, for example, on Debian Linux for x86-64, it could be `/usr/lib/jvm/java-7-openjdk-amd64`.
+
+The installation directory, maximum memory and cache size, and admin password can be set from here.
+It is ''recommended'' that you change the default administrative password (adminpassword).
 
 To begin the installation, use:
 ```console
-$ make db-install
+$ ant install-exist
+$ ant install-hebmorph
+$ ant dist
 ```
 
-After installing the database, to install the Westminster Leningrad Codex Tanach into your database, use
-```console
-$ make db-install-wlc
-```
+This should install eXist into `installdir` and create xar-extension packages in the `dist/` directory.
+
+#XAR installation
+
+TODO: edit here
 
 #Testing and use
 
