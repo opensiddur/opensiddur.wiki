@@ -1,4 +1,4 @@
-#Server version 0.7.0
+#Server version 0.7.1
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]].
@@ -6,16 +6,23 @@ You may also try the demo as a service at http://dev.jewishliturgy.org/api
 ##Upgrade path
 Because this is a tech demo release, no upgrade path will be provided. It is recommended that you uninstall, then reinstall the database.
 
+There have been major changes in the directory structure and build system between 0.7.0 and 0.7.1.
+There have also been changes to the expected HTTP paths for the APIs. If the API is not behind a reverse proxy, it is now accessible at `/exist/restxq/api`. Using a reverse proxy is recommended.
+
 If you are upgrading pre-0.6.4 existing sources, note that were two changes in one of our dependencies (TEI) that require action on your part:
 
  1. If you do not have an installation of LaTeX, you need to symbolic link `lib/fake_xelatex` to `/usr/local/bin/xelatex` (or another place in the path). Open Siddur's use of TEI Roma does not currently require LaTeX as a dependency, but TEI Roma checks for its presence anyway and refuses to run if it does not find a `xelatex` executable. 
  1. Roma2 needs to be in the path. Symbolic link `lib/tei/Roma/roma2.sh` into a directory in the path, such as `/usr/local/bin`. 
 
 ##User interfaces
-Version 0.7.0 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql). Please help us develop a user interface that supports our feature set. A current plan for a minimum viable product is [here] (https://groups.google.com/d/msg/opensiddur-tech/___0uLyi38w/ElFdtkHr5joJ). We need your help to make it happen faster!
+Version 0.7.1 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql). Please help us develop a user interface that supports our feature set. A current plan for a minimum viable product is [here] (https://groups.google.com/d/msg/opensiddur-tech/___0uLyi38w/ElFdtkHr5joJ). There is also a github project (https://github.com/opensiddur/opensiddur-client) for its development. We need your help to make it happen faster!
 
 ##Supported APIs:
-API documentation is in the source code at `code/api`. The function documentation is also available online. See below.
+API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
+
+### New in 0.7.1 
+
+* The original texts API supports a reverse transform to convert flattened-form JLPTEI to valid concurrent-form JLPTEI. To use it, HTTP PUT to `/api/data/original/$name/flat`.
 
 ### New in 0.7.0
 
