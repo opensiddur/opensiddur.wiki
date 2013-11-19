@@ -13,6 +13,7 @@ Compiling the full source code assumes you have the following programming tools:
 * [git] (http://git-scm.com/) distributed revision control system. Version 1.7 or above is recommended.
 * A Java Development Kit [from Oracle] (http://www.oracle.com/technetwork/java/javase/downloads/index.html) or [OpenJDK] (http://openjdk.java.net), that supports Java 6, or above. OpenJDK 7 is recommended, and most development on Open Siddur is done on OpenJDK 7.
 * [ant] (http://ant.apache.org/) build tool for Java
+* [curl] (http://curl.haxx.se/) command line HTTP client
 * [libxml2] (http://www.xmlsoft.org/downloads.html) (for xmllint and xsltproc); and a [Perl] (http://www.perl.org/) programming environment are expected to be on most development systems, or are easily downloadable. 
 
 Under most (all?) GNU/Linux distributions, the required utilities that we don't ship are installable as packages from the standard software repositories.
