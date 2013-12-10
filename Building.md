@@ -78,7 +78,18 @@ This should install eXist into `installdir` and create xar-extension packages in
 
 #XAR installation
 
-TODO: edit here
+(Note: this manual process will only be necessary until the automation of installation is complete.)
+
+1. Run `$installdir/bin/startup.sh`
+1. Point your browser to http://localhost:8080/exist/apps/dashboard/index.html
+1. Use the button in the upper left hand corner of the screen to log in as "admin" using the $adminpassword you specified above.
+1. Select "Package manager"
+1. Press the + button in the upper left corner of the dialog, in sequence, upload the following files from `$SRC/dist` (the order is important):
+1. opensiddur-server.xar
+1. opensiddur-sources.xar (may take a while to install)
+1. opensiddur-demos.xar
+1. opensiddur-tests.xar
+1. To shut down the database, return to the command line where it was run and press ^C.
 
 #Testing and use
 
