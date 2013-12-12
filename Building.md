@@ -82,14 +82,16 @@ This should install eXist into `installdir` and create xar-extension packages in
 
 1. Run `$installdir/bin/startup.sh`
 1. Point your browser to http://localhost:8080/exist/apps/dashboard/index.html
-1. Use the button in the upper left hand corner of the screen to log in as "admin" using the $adminpassword you specified above.
+1. Use the button in the upper left hand corner of the screen to log in as "admin" using the $adminpassword you specified in `local.build.properties`.
 1. Select "Package manager"
 1. Press the + button in the upper left corner of the dialog, in sequence, upload the following files from `$SRC/dist` (the order is important):
 1. opensiddur-server.xar
 1. opensiddur-sources.xar (may take a while to install)
 1. opensiddur-demos.xar
 1. opensiddur-tests.xar
-1. To shut down the database, return to the command line where it was run and press ^C.
+1. Shut down the database, return to the command line where it was run and press ^C.
+1. Run `ant fix-restxq` to work around a [bug in eXist] (http://exist.2174344.n4.nabble.com/restxq-trigger-not-firing-while-xar-installs-td4661396.html).
+1. Installation is now complete.
 
 #Testing and use
 
@@ -101,11 +103,11 @@ $ /usr/local/opensiddur/bin/startup.sh
 
 If you can go to:
 * <http://localhost:8080/> and see a directory listing from eXist, eXist is installed correctly and running.
-* <http://localhost:8080/code/apps/translit/translit.xql> and see a simple transliterator app, XSLTForms is working correctly.
-* <http://localhost:8080/api> and see an HTML list with API functions, the API is working correctly.
+* <http://localhost:8080/exist/apps/opensiddur-demos/translit/index.html> and see a simple transliterator app, XSLTForms is working correctly.
+* <http://localhost:8080/exist/restxq/api> and see an HTML list with API functions, the API is working correctly.
 
 You can run all pre-release API tests by running:
-* <http://localhost:8080/code/queries/pre-release-testing.xql> 
+* <http://localhost:8080/exist/apps/opensiddur-tests/index.html> 
 
 Failed tests should be reported on [opensiddur-tech](http://groups.google.com/group/opensiddur-tech/).
 
@@ -115,15 +117,15 @@ The database should always be shut down properly!
 
 The database can be shut down by running:
 ```console
-$ /usr/local/opensiddur/bin/shutdown.sh -p ''Your admin password'' -l xmldb:exist://localhost:8080/xmlrpc/db
+$ /usr/local/opensiddur/bin/shutdown.sh -p ''Your admin password'' -l xmldb:exist://localhost:8080/exist/xmlrpc/db
 ```
 The database should be shutdown properly using this command; otherwise, database corruption may result.
 
 # Uninstalling
 
-To remove the installed database, use:
+To remove the installed database and all the data contained in it, use:
 ```console
-$ make db-uninstall
+$ ant uninstall
 ```
 
 # Troubleshooting
@@ -149,18 +151,14 @@ Turn off any Safari Extensions or Greasemonkey scripts that might be injecting c
 ##Reinstalling
 In order to do a clean reinstall, you have to remove the entire installation of the database. If you installed your database to /usr/local/opensiddur, use
 ```console
-$ rm -fr /usr/local/opensiddur
+$ ant uninstall
+$ ant exist-clean
+$ ant clean
 ```
-before re-running 
-```console
-$ make clean
-$ make db-install
-```
-make clean will not uninstall an installed copy of the database.
 
 ##eXist build errors after a major upgrade
 
-Try re-checking out eXist. Before running make db-install, run:
+Try re-checking out eXist. Before running the ant install tasks, run:
 ```console
 $ rm -fr lib/exist
 ```
