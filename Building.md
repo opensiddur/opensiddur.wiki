@@ -67,31 +67,36 @@ adminpassword=Password
 The installation directory, maximum memory and cache size, and admin password can be set from here.
 It is ''recommended'' that you change the default administrative password (adminpassword).
 
-To begin the installation, use:
+To begin the installation from scratch, use:
 ```console
-$ ant install-exist
-$ ant install-hebmorph
-$ ant dist
+$ ant autodeploy
 ```
 
-This should install eXist into `installdir` and create xar-extension packages in the `dist/` directory.
+To begin installation as an upgrade (from 0.7.1 and later only!):
+```console
+$ ant autoupgrade
+```
+
+This should install eXist into `installdir`, create xar-extension packages in the `dist/` directory, and set them up for autodeployment.
 
 #XAR installation
 
 (Note: this manual process will only be necessary until the automation of installation is complete.)
 
-1. Run `$installdir/bin/startup.sh`
-1. Point your browser to http://localhost:8080/exist/apps/dashboard/index.html
-1. Use the button in the upper left hand corner of the screen to log in as "admin" using the $adminpassword you specified in `local.build.properties`.
-1. Select "Package manager"
-1. Press the + button in the upper left corner of the dialog, in sequence, upload the following files from `$SRC/dist` (the order is important):
-1. opensiddur-server.xar
-1. opensiddur-sources.xar (may take a while to install)
-1. opensiddur-demos.xar
-1. opensiddur-tests.xar
-1. Shut down the database, return to the command line where it was run and press ^C.
-1. Run `ant fix-restxq` to work around a [bug in eXist] (http://exist.2174344.n4.nabble.com/restxq-trigger-not-firing-while-xar-installs-td4661396.html).
-1. Installation is now complete.
+1. Run `$installdir/bin/startup.sh`. This will run the autodeployment scripts. When you see something that looks like:
+
+```console
+14 Dec 2013 21:01:55,656 [main] INFO  (JettyStart.java [run]:224) - ----------------------------------------------------- 
+14 Dec 2013 21:01:55,657 [main] INFO  (JettyStart.java [run]:225) - Server has started on ports 8080 8443. Configured contexts: 
+14 Dec 2013 21:01:55,657 [main] INFO  (JettyStart.java [run]:234) - '/exist' 
+14 Dec 2013 21:01:55,657 [main] INFO  (JettyStart.java [run]:250) - '/exist/openid' 
+14 Dec 2013 21:01:55,658 [main] INFO  (JettyStart.java [run]:266) - '/exist/oauth' 
+14 Dec 2013 21:01:55,658 [main] INFO  (JettyStart.java [run]:272) - ----------------------------------------------------- 
+```
+
+2. Shut down the database, return to the command line where it was run and press ^C.
+3. Run `ant fix-restxq` to work around a [bug in eXist] (http://exist.2174344.n4.nabble.com/restxq-trigger-not-firing-while-xar-installs-td4661396.html).
+4. Installation is now complete. You may now restart the database and use the software as normal.
 
 #Testing and use
 
