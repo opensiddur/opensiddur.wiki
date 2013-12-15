@@ -2,9 +2,10 @@
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]].
-You may also try the demo as a service at http://dev.jewishliturgy.org/api
+You may also try the demo as a service at http://dev.jewishliturgy.org/exist/restxq/api
+
 ##Upgrade path
-Because this is a tech demo release, no upgrade path will be provided. It is recommended that you uninstall, then reinstall the database.
+Because this is a tech demo release, no upgrade path will be provided. It is recommended that you uninstall, then reinstall the database. Starting with version 0.7.1, an upgrade path will be provided to future releases.
 
 There have been major changes in the directory structure and build system between 0.7.0 and 0.7.1.
 There have also been changes to the expected HTTP paths for the APIs. If the API is not behind a reverse proxy, it is now accessible at `/exist/restxq/api`. Using a reverse proxy is recommended.
@@ -15,7 +16,7 @@ If you are upgrading pre-0.6.4 existing sources, note that were two changes in o
  1. Roma2 needs to be in the path. Symbolic link `lib/tei/Roma/roma2.sh` into a directory in the path, such as `/usr/local/bin`. 
 
 ##User interfaces
-Version 0.7.1 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/code/apps/translit/translit.xql). Please help us develop a user interface that supports our feature set. A current plan for a minimum viable product is [here] (https://groups.google.com/d/msg/opensiddur-tech/___0uLyi38w/ElFdtkHr5joJ). There is also a github project (https://github.com/opensiddur/opensiddur-client) for its development. We need your help to make it happen faster!
+Version 0.7.1 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/exist/apps/opensiddur-demos/translit/index.html). Please help us develop a user interface that supports our feature set. A current plan for a minimum viable product is [here] (https://groups.google.com/d/msg/opensiddur-tech/___0uLyi38w/ElFdtkHr5joJ). There is also a github project (https://github.com/opensiddur/opensiddur-client) for its development. We need your help to make it happen faster!
 
 ##Supported APIs:
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
