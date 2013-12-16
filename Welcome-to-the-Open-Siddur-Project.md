@@ -6,9 +6,9 @@ Our [mission](http://opensiddur.org/development/mission/) encompasses the values
 Broadly, the work involved with creating our web application is divided in two parts:
 
 ## Content gathering and preparation
-Involves scanning books and facsimile editions of manuscripts in the Public Domain (or locating existing scans on Google Books, the Internet Archive, Hebrewbooks.org, the Jewish National and University Library and other locations, 
+Involves scanning books and facsimile editions of manuscripts in the Public Domain (or locating existing scans on Google Books, the Internet Archive, Hebrewbooks.org, the Jewish National and University Library and other locations), 
 transcribing the text of those works by manually typing them out or locating existing transcriptions,
-proofreading our transcriptions for accuracy, 
+proofreading our transcriptions for accuracy, and
 encoding them for our database of text.  
 
 For works that are not yet in the Public Domain, the Open Siddur Project receives and encodes new, original material [shared] (http://opensiddur.org/contribute/upload) using standard free culture licenses. All encoded content is entered into our open source database, making it accessible through our web application and our API.
