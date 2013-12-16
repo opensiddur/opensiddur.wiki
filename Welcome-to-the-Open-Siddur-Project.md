@@ -15,12 +15,14 @@ For works that are not yet in the Public Domain, the Open Siddur Project receive
 
 ## Software development
 The design and coding of the following:
-* Specifications of the XML-based format in which we archive the project's texts, 
-* Transforms to convert the XML-encoded documents into print- or display-ready formats, 
-* the [eXist] (http://www.exist-db.org)-based native XML database that contains the data,
-* and the web-based application infrastructure/user interfaces used by developers and end users for editing, retrieving and remixing the texts we provide. 
+* Specifications and documentation of the XML-based format in which we archive the project's texts, 
+* The [eXist] (http://www.exist-db.org)-based native XML database that contains the data,
+    * A RESTful API to validate, create, read, update, and delete documents
+    * Transforms to convert the XML-encoded documents into print- or display-ready formats, 
+* The web-based application infrastructure/user interfaces used by developers and end users for editing, retrieving, and remixing the texts we provide. 
 
-Besides these two great efforts, we also advocate for the adoption of free culture licenses for the sharing of Jewish cultural works. For more information on this, please check out our [web page] (http://opensiddur.org).
+## Advocacy
+We advocate for the adoption of free culture licenses for the sharing of Jewish cultural works. For more information on this, please check out our [web page] (http://opensiddur.org).
 
 ## Development status
 
