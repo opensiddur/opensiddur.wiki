@@ -26,7 +26,6 @@ We advocate for the adoption of free culture licenses for the sharing of Jewish 
 
 ## Development status
 
-Summary of current development status:
 * Development is progressing on the backend technologies and on the end user interface.
 * We are looking for volunteer developers.
 * We are looking for accurate typists and careful proofreaders for both Hebrew and English texts.
@@ -42,7 +41,7 @@ The first step to joining the project is joining the [general mailing list] (htt
 
 Tell us about yourself by [filling out our survey] (http://opensiddur.net/join-us/).
 
-For an introduction to coding for the project, see [Intro to hacking].
+For an introduction to coding for the project, see [Intro to Hacking].
 
 ## Social networking
 * Join and post to the [general email discussion list] (http://groups.google.com/group/opensiddur-talk/)
