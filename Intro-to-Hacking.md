@@ -2,7 +2,7 @@ This page introduces the interested programmer to the Open Siddur code base.  Th
 
 #Joining the project
 
-We are actively looking for user interface coders. Our web application is being developed at the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project. Go ahead and start [[building.]] Make contact with us [via our webform] (http://opensiddur.org/contact/), or if you're feeling bold, connect with us over at our technical discussion list [opensiddur-tech] (http://groups.google.com/group/opensiddur-tech/).  
+We are actively looking for user interface coders. Our web application is being developed at the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project. Go ahead and start [[Building|building.]] Make contact with us [via our webform] (http://opensiddur.org/contact/), or if you're feeling bold, connect with us over at our technical discussion list [opensiddur-tech] (http://groups.google.com/group/opensiddur-tech/).  
 
 If you'd just like to meditatively watch our code commits, we've got a list for that: [opensiddur-dev] (http://groups.google.com/group/opensiddur-dev/) (which sends automated messages after each code commit.)
 
