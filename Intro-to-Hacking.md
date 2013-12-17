@@ -1,17 +1,16 @@
-This page introduces the interested programmer to the Open Siddur code base.  This document assumes interest in the source code behind the Open Siddur technology and familiarity with common programming terms.  If you're interested in transcribing texts.
+#Developing with the Open Siddur -- Join us!
 
-#Joining the project
+If you can script, you can help, but take a look below in our section on Technologies to get a better sense of what we've been hacking with and where you're own expertise might help. The most important thing is your passion in helping make more Jewish liturgy and liturgy related work available to everyone to create the best Siddur for them. If that sounds like you then read on! (We're assuming you've landed here because you're at least interested in the source code behind the Open Siddur and familiarity with some common programming terms.)
 
-We are actively looking for user interface coders. Our web application is being developed at the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project. Go ahead and start [[Building|building]]. Make contact with us [via our webform] (http://opensiddur.org/contact/), or if you're feeling bold, connect with us over at our technical discussion list [opensiddur-tech] (http://groups.google.com/group/opensiddur-tech/).  
+We are actively looking for user interface coders. Our web application is being developed at the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project. Go ahead and start [[Building|building]]. Make contact with us [via our webform] (http://opensiddur.org/contact/), or if you're feeling bold, connect with us over at our technical discussion list [opensiddur-tech] (http://groups.google.com/group/opensiddur-tech/).
 
 If you'd just like to meditatively watch our code commits, we've got a list for that: [opensiddur-dev] (http://groups.google.com/group/opensiddur-dev/) (which sends automated messages after each code commit.)
 
+If you're interested in transcribing texts see our [[Open Siddur Guidelines for Transcription]] page.
 
 #Trying it out
 
-So far, there's more on the back-end than the front-end. To look at some of the (user-facing) work that has been done already, check out our [[demos]], and note our on our [opensiddur-client] (https://github.com/opensiddur/opensiddur-client).
-
-#Obtaining and building the source
+So far, we've pushed ahead much farther on our server code than our user-interface. To look at some of the (user-facing) work that has been done already, check out our [[demos]], and note our on our [opensiddur-client] (https://github.com/opensiddur/opensiddur-client).
 
 To obtain the source code and build a local copy of the database and software, see [[Building]]. 
 
