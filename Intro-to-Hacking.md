@@ -1,14 +1,15 @@
 This page introduces the interested programmer to the Open Siddur code base.  This document assumes interest in the source code behind the Open Siddur technology and familiarity with common programming terms.  If you're interested in transcribing texts.
 
-**Note: This document is in a very rough state.  The information in it should be correct, but following it may not be smooth sailing.  If you see something blatantly wrong, please complain!**
-
 #Joining the project
 
-Optionally, you may fill out [our survey form] (http://opensiddur.org/contribute/join-us) and/or [join the opensiddur-tech email list] (http://groups.google.com/group/opensiddur-tech/).  A second email list, [opensiddur-dev] (http://groups.google.com/group/opensiddur-dev/), sends automated messages after each code commit.
+We are actively looking for user interface coders. Our web application is being developed at the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project. Go ahead and start [[building.]] Make contact with us [via our webform] (http://opensiddur.org/contact/), or if you're feeling bold, connect with us over at our technical discussion list [opensiddur-tech] (http://groups.google.com/group/opensiddur-tech/).  
+
+If you'd just like to meditatively watch our code commits, we've got a list for that: [opensiddur-dev] (http://groups.google.com/group/opensiddur-dev/) (which sends automated messages after each code commit.)
+
 
 #Trying it out
 
-To familiarize yourself with the (user-facing) work that has been done already, check out our [[demos]]. Note that much of the work is in the backend.
+So far, there's more on the back-end than the front-end. To look at some of the (user-facing) work that has been done already, check out our [[demos]], and note our on our [opensiddur-client] (https://github.com/opensiddur/opensiddur-client).
 
 #Obtaining and building the source
 
@@ -59,6 +60,7 @@ Some parts of the project code are separable and usable on their own.  These inc
 
 #Web applications
 
-The web application is being developed at the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project.
- 
-We are actively looking for user interface coders. If you are interested, talk to us!
+The web application is being developed at the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project. 
+
+
+**Note: This document is a draft.  The information in it should be correct, but it could totally be improved. Please help us improve it.**
