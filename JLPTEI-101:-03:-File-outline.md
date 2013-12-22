@@ -32,15 +32,15 @@ The file description is a required part of every document. It contains a `tei:ti
 Each document may have one main title (`tei:title` with `type="main"`) and one subtitle (`tei:title` with `type="sub"`). The document may also have alternate titles, for example, translations or transliterations that will help in searching for the document (`tei:title` with `type="alt"` and `xml:lang` specifying the language of the translation), as shown in the example above. 
 
 ```xml
-                <j:responsGrp>
-                    <tei:respons type="trc" locus="value" target="#text" resp="/data/user/Christopher.Kimball"/>
-                </j:responsGrp>
+                <tei:respStmt>
+                    <tei:resp key="trc">Transcribed by</tei:resp>
+                    <tei:name ref="/data/user/Christopher.Kimball">Christopher Kimball</tei:name>
+                </tei:respStmt>
 ```
 
-The `j:responsGrp` element is where responsibility is claimed for parts of the file. The `resp` attribute of responsibility claims always points to a contributor definition file. The `type` attribute defines the type of responsibility being claimed, using codes defined by [LOC] (http://www.loc.gov/marc/relators/relacode.html). Unless responsibility is being assigned to a third party, an editor will usually not touch this, as editing responsibility is assigned automatically to the author. 
+The `tei:respStmt` elements are where responsibility is claimed for the content of the file. The `tei:resp/@key` attribute defines the type of responsibility being claimed, using codes defined by [LOC] (http://www.loc.gov/marc/relators/relacode.html). A text description of the code included. The `tei:name/@ref` attribute of responsibility claims always points to a contributor definition file. Unless responsibility is being assigned to a third party, an editor will usually not touch this, as editing responsibility is assigned automatically to the author. 
 
 Note that when editing, previous assignments of responsibility cannot be removed.
-  
 
 ```xml
             </tei:titleStmt>
