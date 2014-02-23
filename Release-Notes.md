@@ -1,31 +1,36 @@
-#Server version 0.7.1
+#Server version 0.7.2
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]].
 You may also try the demo as a service at http://dev.jewishliturgy.org/exist/restxq/api
 
 ##Upgrade path
-Because this is a tech demo release, no upgrade path will be provided. It is recommended that you uninstall, then reinstall the database. Starting with version 0.7.1, an upgrade path will be provided to future releases.
+Because this is a tech demo release and there were breaking changes to the TEI schema, no upgrade path will be provided. It is recommended that you uninstall, then reinstall the database. We intend to provide an upgrade path in future releases, particularly as data is added to the database and our backend becomes more stable.
 
-There have been major changes in the directory structure and build system between 0.7.0 and 0.7.1.
-There have also been changes to the expected HTTP paths for the APIs. If the API is not behind a reverse proxy, it is now accessible at `/exist/restxq/api`. Using a reverse proxy is recommended.
-
-If you are upgrading pre-0.6.4 existing sources, note that were two changes in one of our dependencies (TEI) that require action on your part:
-
- 1. If you do not have an installation of LaTeX, you need to symbolic link `lib/fake_xelatex` to `/usr/local/bin/xelatex` (or another place in the path). Open Siddur's use of TEI Roma does not currently require LaTeX as a dependency, but TEI Roma checks for its presence anyway and refuses to run if it does not find a `xelatex` executable. 
- 1. Roma2 needs to be in the path. Symbolic link `lib/tei/Roma/roma2.sh` into a directory in the path, such as `/usr/local/bin`. 
 
 ##User interfaces
-Version 0.7.1 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/exist/apps/opensiddur-demos/translit/index.html). Please help us develop a user interface that supports our feature set. A current plan for a minimum viable product is [here] (https://groups.google.com/d/msg/opensiddur-tech/___0uLyi38w/ElFdtkHr5joJ). There is also a github project (https://github.com/opensiddur/opensiddur-client) for its development. We need your help to make it happen faster!
+Version 0.7.2 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/exist/apps/opensiddur-demos/translit/index.html). Please help us develop a user interface that supports our feature set. A current plan for a minimum viable product is [here] (https://groups.google.com/d/msg/opensiddur-tech/___0uLyi38w/ElFdtkHr5joJ). There is also a github project (https://github.com/opensiddur/opensiddur-client) for its development. We need your help to make it happen faster!
 
 ##Supported APIs:
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
 
-### New in 0.7.1 
+### New in 0.7.2
+
+* Some bugfixes required for our client to work correctly. All tests now pass, including the long-time known failure from version 0.6.3. This paves the way for the use of the reference index in future releases.
+* The contributor API now supports querying access rights
+* A new compilation step in the TEI to HTML transform that adds licensing, contributor information, and bibliography. 
+
+### New in 0.7.1
+There were major changes in the directory structure and build system between 0.7.0 and 0.7.1.
+There have also been changes to the expected HTTP paths for the APIs. If the API is not behind a reverse proxy, it is now accessible at `/exist/restxq/api`. Using a reverse proxy is recommended.
 
 * The original texts API supports a reverse transform to convert flattened-form JLPTEI to valid concurrent-form JLPTEI. To use it, HTTP PUT to `/api/data/original/$name/flat`.
 
 ### New in 0.7.0
+If you are upgrading pre-0.6.4 existing sources, note that were two changes in one of our dependencies (TEI) that require action on your part:
+
+ 1. If you do not have an installation of LaTeX, you need to symbolic link `lib/fake_xelatex` to `/usr/local/bin/xelatex` (or another place in the path). Open Siddur's use of TEI Roma does not currently require LaTeX as a dependency, but TEI Roma checks for its presence anyway and refuses to run if it does not find a `xelatex` executable. 
+ 1. Roma2 needs to be in the path. Symbolic link `lib/tei/Roma/roma2.sh` into a directory in the path, such as `/usr/local/bin`. 
 
 * The original texts API at `/api/data/original` supports a number of new outputs for the resource `$name`:
     * `/api/data/original/$name/flat` returns an XML structure with concurrent hierarchies flattened
