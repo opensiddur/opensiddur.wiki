@@ -72,11 +72,6 @@ To begin the installation from scratch, use:
 $ ant autodeploy
 ```
 
-To begin installation as an upgrade (from 0.7.1 and later only!):
-```console
-$ ant autoupgrade
-```
-
 This should install eXist into `installdir`, create xar-extension packages in the `dist/` directory, and set them up for autodeployment.
 
 #XAR installation
