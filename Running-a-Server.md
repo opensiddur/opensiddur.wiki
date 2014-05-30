@@ -50,6 +50,20 @@ $ /etc/init.d/exist start
 $ /etc/init.d/exist stop
 ```
 
+# Automated daily backups
+Uncomment/add the following to the `scheduler` section of conf.xml to run a backup every day at midnight:
+```xml
+       <job type="system" name="checkAndBackup" 
+            class="org.exist.storage.ConsistencyCheckTask"
+            cron-trigger="0 0 0 * * ?">
+            <parameter name="output" value="export"/>
+            <parameter name="backup" value="yes"/>
+            <parameter name="incremental" value="no"/>
+            <parameter name="incremental-check" value="no"/>
+            <parameter name="max" value="2"/>
+            <parameter name="zip" value="no"/>
+        </job>
+```
 #Running Cross-Origin Resource Sharing
 
 TODO: Fill me in
