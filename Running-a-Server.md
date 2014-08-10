@@ -72,11 +72,16 @@ See [[Cross Origin Resource Sharing (CORS)]]
 
 Version 0.7.3 is the first version to provide an upgrade path from previous releases. To upgrade, shut down the database and run:
 
+```console
 $ ant backup-for-upgrade
-which assumes that the /tmp directory is available. If it is not, you must first edit local.build.properties and add a backup.directory parameter to point to the directory where you want the backup to go. The default is /tmp/exist-backup.
+```
+
+which assumes that the `/tmp` directory is available. If it is not, you must first edit `local.build.properties` and add a `backup.directory` parameter to point to the directory where you want the backup to go. The default is `/tmp/exist-backup`.
 
 Run a clean install, following the usual instructions in [[Building]].
 
 After the install, shut down the database and run
 
+```console
 $ ant restore
+```
