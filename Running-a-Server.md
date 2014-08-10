@@ -66,8 +66,17 @@ Uncomment/add the following to the `scheduler` section of conf.xml to run a back
 ```
 #Running Cross-Origin Resource Sharing
 
-TODO: Fill me in
+See [[Cross Origin Resource Sharing (CORS)]]
 
-* Install nginx
-* Set up a reverse proxy
-* Set up the configuration files for CORS
+# Upgrading 
+
+Version 0.7.3 is the first version to provide an upgrade path from previous releases. To upgrade, shut down the database and run:
+
+$ ant backup-for-upgrade
+which assumes that the /tmp directory is available. If it is not, you must first edit local.build.properties and add a backup.directory parameter to point to the directory where you want the backup to go. The default is /tmp/exist-backup.
+
+Run a clean install, following the usual instructions in [[Building]].
+
+After the install, shut down the database and run
+
+$ ant restore
