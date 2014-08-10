@@ -1,11 +1,17 @@
-#Server version 0.7.3
+#Server version 0.7.4
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]].
 You may also try the demo as a service at http://dev.jewishliturgy.org/exist/restxq/api
 
+Because of a change in the path to git submodules, you will likely need to run:
+```console
+$ git submodule sync
+```
+before any other parts of the installation.
+
 ##Upgrade path
-Version 0.7.3 is the first version to provide an upgrade path from previous releases. To upgrade, shut down the database and run:
+Version 0.7.3 is the first version to provide an upgrade path from previous releases. Upgrades to version 0.7.4 follow the same path. To upgrade, shut down the database and run:
 ```console
 $ ant backup-for-upgrade
 ```
@@ -19,10 +25,15 @@ $ ant restore
 ```
 
 ##User interfaces
-Version 0.7.3 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/exist/apps/opensiddur-demos/translit/index.html). Please help us develop a user interface that supports our full feature set. A current plan for a minimum viable product is [here] (https://groups.google.com/d/msg/opensiddur-tech/___0uLyi38w/ElFdtkHr5joJ). There is also a github project (https://github.com/opensiddur/opensiddur-client) for its development. We need your help to make it happen faster!
+Version 0.7.4 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/exist/apps/opensiddur-demos/translit/index.html). Please help us develop a user interface that supports our full feature set. A current plan for a minimum viable product is [here] (https://groups.google.com/d/msg/opensiddur-tech/___0uLyi38w/ElFdtkHr5joJ). There is also a github project (https://github.com/opensiddur/opensiddur-client) for its development. We need your help to make it happen faster!
 
 ##Supported APIs:
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
+
+### New in 0.7.4
+
+* Processing of settings and conditionals
+* Improved processing of parallel texts
 
 ### New in 0.7.3
 
