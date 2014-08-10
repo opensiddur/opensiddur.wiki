@@ -25,10 +25,7 @@ to use a higher value, such as
 ```make
  wrapper.java.maxmemory=1024
 ```
-* Also add the following line in the `Timeouts` section, to avoid premature timeout at startup:
-```make
-wrapper.startup.timeout=600
-```
+(The demo server uses 1768)
 
 * Symbolic link the wrapper script into `/etc/init.d`
 ```console
