@@ -1,6 +1,6 @@
 # Prerequisites
 
-This document assumes you have successfully cloned and built a copy of the source code, as described in [[Building]]. A general introduction to the technologies used is in [[Intro the Hacking]].
+This document assumes you have successfully cloned and built a copy of the source code, as described in [[Building]]. A general introduction to the technologies used is in [[Intro to Hacking]].
 
 # Where's the code?
 
