@@ -62,4 +62,14 @@ The XQuery solution is being used now for a number of reasons:
 
 # Transform chain
 
-TODO: describe the chain here
+The transform chain is controlled by [`format.xqm`](https://github.com/opensiddur/opensiddur/blob/develop/opensiddur-server/src/modules/format.xqm). It is a multistage process, where each stage performs a discrete function and passes its results on to the next stage. The results of each stage are cached in `/db/cache`. If an up-to-date cached copy of the transformation exists, the transform is not run and the cached copy is returned. The chain consists of the following steps:
+
+ 1. **[`phony-layer`](https://github.com/opensiddur/opensiddur/blob/develop/opensiddur-server/src/transforms/phony-layer.xqm)**: converts some stand-off markup, such as settings, conditionals, and annotations into concurrent layers. 
+ 1. **[`parallel-layer`](https://github.com/opensiddur/opensiddur/blob/develop/opensiddur-server/src/transforms/parallel-layer.xqm)**: only runs on linkage documents. Converts a linkage document into two copies of the original document, with additional layers representing the parallelism. Each copy focuses on one side of the parallelism.
+ 1. **[`flatten`](https://github.com/opensiddur/opensiddur/blob/develop/opensiddur-server/src/transforms/flatten.xqm)**: Convert the markup contained in each concurrent hierarchy into a flattened markup, where each element that contains content from the streamText is represented by (empty) start and ending markers.
+ 1. **[`merge`](https://github.com/opensiddur/opensiddur/blob/develop/opensiddur-server/src/transforms/flatten.xqm)**: Merge and sort the flattened concurrent hierarchies together, forming one merged combination of all the flat hierarchies and references to the streamText.
+ 1. **[`resolve`](https://github.com/opensiddur/opensiddur/blob/develop/opensiddur-server/src/transforms/flatten.xqm)**: resolve the references to the streamText in the merged hierarchies, replacing them with the content of the streamText. External references are not resolved.
+ 1. **[`unflatten`](https://github.com/opensiddur/opensiddur/blob/develop/opensiddur-server/src/transforms/unflatten.xqm)**: Unflatten the resolved hierarchies, producing a new hierarchical XML tree that contains all of the concurrent hierarchies. 
+ 1. **[`combine`](https://github.com/opensiddur/opensiddur/blob/develop/opensiddur-server/src/transforms/combine.xqm)**: Process through a file, expanding all external references and processing the stand-off markup that was expanded in the phony-layer stage, including annotations and conditionals.
+ 1. **[`compile`](https://github.com/opensiddur/opensiddur/blob/develop/opensiddur-server/src/transforms/compile.xqm)**: Compile back matter lists from the combined file, including credit lists, bibliographies, and license statements.
+ 1. **[`html`](https://github.com/opensiddur/opensiddur/blob/develop/opensiddur-server/src/transforms/tohtml.xqm)**: Convert the compiled XML into HTML. Reorder elements when necessary.
