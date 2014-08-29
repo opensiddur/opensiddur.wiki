@@ -4,3 +4,4 @@
  * [[Intro to hacking]]: About the codebase
    * [[Intro to hacking the API]]: A basic introduction to the API codebase
    * [[Intro to hacking the transforms]]: A basic introduction to the transforms codebase
+   * [[Intro to hacking the schema]]: A basic introduction to the XML schemas and schema validation
