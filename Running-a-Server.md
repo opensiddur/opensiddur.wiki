@@ -61,6 +61,18 @@ Uncomment/add the following to the `scheduler` section of conf.xml to run a back
             <parameter name="zip" value="no"/>
         </job>
 ```
+
+The automated daily backups will pile up in the output directory. To remove backups more than 2 weeks old, run this script through cron:
+```bash
+#!/bin/sh
+find /usr/local/opensiddur/webapp/WEB-INF/data/export \
+  -type d \
+  -not -newermt `date -d "14 days ago" +%Y%m%d` \
+  -name "full*" \
+  -execdir rm -fr {} \;
+
+```
+
 #Running Cross-Origin Resource Sharing
 
 See [[Cross Origin Resource Sharing (CORS)]]
