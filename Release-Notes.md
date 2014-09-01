@@ -1,21 +1,21 @@
-#Server version 0.7.4
+#Server version 0.7.5
 
 ##Installation
-Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]].
+Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
 You may also try the demo as a service at http://dev.jewishliturgy.org/exist/restxq/api
 
-Because of a change in the path to git submodules, you will likely need to run:
+##Upgrade path
+Version 0.7.3 is the first version to provide an upgrade path from previous releases. Upgrades to version 0.7.5 follow the same path. To upgrade, shut down the database and run:
+```console
+$ ant backup-for-upgrade
+```
+which assumes that the `/tmp` directory is available. If it is not, you must first edit `local.build.properties` and add a `backup.directory` parameter to point to the directory where you want the backup to go. The default is `/tmp/exist-backup`.
+
+If you're upgrading from a version before 0.7.4, you need to run:
 ```console
 $ git submodule sync
 ```
 before any other parts of the installation.
-
-##Upgrade path
-Version 0.7.3 is the first version to provide an upgrade path from previous releases. Upgrades to version 0.7.4 follow the same path. To upgrade, shut down the database and run:
-```console
-$ ant backup-for-upgrade
-```
-which assumes that the /tmp directory is available. If it is not, you must first edit `local.build.properties` and add a `backup.directory` parameter to point to the directory where you want the backup to go. The default is `/tmp/exist-backup`.
 
 Run a clean install, following the usual instructions in [[Building]].
 
@@ -25,10 +25,21 @@ $ ant restore
 ```
 
 ##User interfaces
-Version 0.7.4 is a server-only release. The only available user interface is the [transliteration demo] (http://dev.jewishliturgy.org/exist/apps/opensiddur-demos/translit/index.html). Please help us develop a user interface that supports our full feature set. A current plan for a minimum viable product is [here] (https://groups.google.com/d/msg/opensiddur-tech/___0uLyi38w/ElFdtkHr5joJ). There is also a github project (https://github.com/opensiddur/opensiddur-client) for its development. We need your help to make it happen faster!
+Version 0.7.5 is a server-only release. The available user interfaces are:
+ * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client.
+ * the [transliteration demo] (http://dev.jewishliturgy.org/exist/apps/opensiddur-demos/translit/index.html). 
+
+Please help us develop a user interface that supports our full feature set. We need your help to make it happen faster!
 
 ##Supported APIs:
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
+
+### New in 0.7.5
+
+* Support for compiling and linking annotation documents
+* Non-backwards compatible schema changes: 
+  * The `@status` attribute has been removed from `tei:availability`. It is redundant with the license link.
+  * The layout of `tei:sourceDesc` has been changed. It is now also valid vanilla TEI. It also has a straightforward way to point to transcription sources.
 
 ### New in 0.7.4
 
