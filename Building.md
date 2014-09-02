@@ -130,6 +130,10 @@ $ ant uninstall
 
 # Troubleshooting
 
+## Build hangs at git submodule update 
+
+See issue #136 
+
 ##Stack space
 If your server runs out of stack space (you get errors while trying to compile), edit /usr/local/opensiddur/bin/functions.d/eXist-settings.sh and change
 ```make
