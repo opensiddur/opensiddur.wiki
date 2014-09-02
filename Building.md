@@ -8,6 +8,26 @@ $ git clone git://github.com/opensiddur/opensiddur.git
 ```
 Non-committers are given read-only access to the repository. Commit access is granted to those who make code contributions to the project via the discussion list or through contact with the developers. To make local changes, you may fork the project. To push back features, set up a pull request.
 
+## Setting up your local clone
+
+This repository is structured using git-flow. The master branch contains released code. The develop branch contains unreleased code, and features are developed inside feature/name branches. To set up your local repository, install the git-flow plugin, then, after cloning the repository run
+
+```console
+$ git flow init
+No branches exist yet. Base branches must be created now.
+Branch name for production releases: [master] 
+Branch name for "next release" development: [develop] 
+
+How to name your supporting branch prefixes?
+Feature branches? [feature/] 
+Release branches? [release/] 
+Hotfix branches? [hotfix/] 
+Support branches? [support/] 
+Version tag prefix? [] server-v
+```
+
+## Toolchain requirements
+
 Compiling the full source code assumes you have the following programming tools:
 * Basic UNIX utilities that are usually in the binutils package (cp, rm, a shell)
 * [git] (http://git-scm.com/) distributed revision control system. Version 1.8 or above is required.
