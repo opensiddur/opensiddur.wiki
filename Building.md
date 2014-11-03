@@ -92,6 +92,11 @@ To begin the installation from scratch, use:
 $ ant autodeploy
 ```
 
+Alternatively, to begin installation with restoration of a backup, use
+```console
+$ ant autodeploy-with-restore
+```
+
 This should install eXist into `installdir`, create xar-extension packages in the `dist/` directory, and set them up for autodeployment.
 
 #XAR installation
