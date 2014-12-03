@@ -1,11 +1,11 @@
-#Server version 0.7.6
+#Server version 0.8.0
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
 You may also try the demo as a service at http://dev.jewishliturgy.org/exist/restxq/api
 
 ##Upgrade path
-Version 0.7.3 is the first version to provide an upgrade path from previous releases. Upgrades to version 0.7.6 follow the same path. To upgrade, shut down the database and run:
+Version 0.7.3 is the first version to provide an upgrade path from previous releases. Upgrades to version 0.8.0 follow the same path. To upgrade, shut down the database and run:
 ```console
 $ ant backup-for-upgrade
 ```
@@ -19,13 +19,10 @@ before any other parts of the installation.
 
 Run a clean install, following the usual instructions in [[Building]].
 
-After the install, shut down the database and run
-```console
-$ ant restore
-```
+If you're upgrading from a previous version, follow the instructions to use `ant autodeploy-with-restore` instead of `ant autodeploy`.
 
 ##User interfaces
-Version 0.7.6 is a server-only release. The available user interfaces are:
+Version 0.8.0 is a server-only release. The available user interfaces are:
  * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client.
  * the [transliteration demo] (http://dev.jewishliturgy.org/exist/apps/opensiddur-demos/translit/index.html). 
 
@@ -33,6 +30,14 @@ Please help us develop a user interface that supports our full feature set. We n
 
 ##Supported APIs:
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
+
+### New in 0.8.0
+
+* Support for background compilation using a POST query to `/api/data/original/.../combined`, which returns a background job id.
+* Support for a new jobs status API which allows searching over running and completed jobs and returns the current status of a job, given its id.
+* Improved search speed
+* Multiple bug fixes involving URIs with special characters. Requires renaming files within the database.
+* New support for generic responsibilities (tei:respStmt/tei:resp) in bibliographies.
 
 ### New in 0.7.6
 
