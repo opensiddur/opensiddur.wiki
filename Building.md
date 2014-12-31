@@ -109,8 +109,6 @@ This should install eXist into `installdir`, create xar-extension packages in th
 14 Dec 2013 21:01:55,656 [main] INFO  (JettyStart.java [run]:224) - ----------------------------------------------------- 
 14 Dec 2013 21:01:55,657 [main] INFO  (JettyStart.java [run]:225) - Server has started on ports 8080 8443. Configured contexts: 
 14 Dec 2013 21:01:55,657 [main] INFO  (JettyStart.java [run]:234) - '/exist' 
-14 Dec 2013 21:01:55,657 [main] INFO  (JettyStart.java [run]:250) - '/exist/openid' 
-14 Dec 2013 21:01:55,658 [main] INFO  (JettyStart.java [run]:266) - '/exist/oauth' 
 14 Dec 2013 21:01:55,658 [main] INFO  (JettyStart.java [run]:272) - ----------------------------------------------------- 
 ```
 
@@ -128,7 +126,7 @@ $ /usr/local/opensiddur/bin/startup.sh
 
 If you can go to:
 * <http://localhost:8080/> and see a directory listing from eXist, eXist is installed correctly and running.
-* <http://localhost:8080/exist/apps/opensiddur-demos/translit/index.html> and see a simple transliterator app, XSLTForms is working correctly.
+* <http://localhost:8080/exist/apps/opensiddur-demos/translit/index.html> and see a simple transliterator app.
 * <http://localhost:8080/exist/restxq/api> and see an HTML list with API functions, the API is working correctly.
 
 You can run all pre-release API tests by running:
@@ -157,7 +155,7 @@ $ ant uninstall
 
 ## Build hangs at git submodule update 
 
-See issue #136 
+See [issue #136](https://github.com/opensiddur/opensiddur/issues/136) 
 
 ##Stack space
 If your server runs out of stack space (you get errors while trying to compile), edit /usr/local/opensiddur/bin/functions.d/eXist-settings.sh and change
