@@ -1,4 +1,4 @@
-#Server version 0.8.1
+#Server version 0.9.0
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
@@ -22,7 +22,7 @@ Run a clean install, following the usual instructions in [[Building]].
 If you're upgrading from a previous version, follow the instructions to use `ant autodeploy-with-restore` instead of `ant autodeploy`.
 
 ##User interfaces
-Version 0.8.1 is a server-only release. The available user interfaces are:
+Version 0.9.0 is a server-only release. The available user interfaces are:
  * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client.
  * the [transliteration demo] (http://dev.jewishliturgy.org/exist/apps/opensiddur-demos/translit/index.html). 
 
@@ -31,6 +31,15 @@ Please help us develop a user interface that supports our full feature set. We n
 ##Supported APIs:
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
 
+### New in 0.9.0
+
+* Force notes files to be named according to their annotation type. Remove the `tei:idno` element in annotations that defines the annotation type (backwards incompatible)
+* Bug fixes:
+  * Make saving without a title illegal in the schema
+  * Do not consider non-fatal schematron errors (warnings) to be fatal errors
+  * Only consider `tei:titleStmt/tei:title` when sorting documents in lists
+  * Correct error where `flatten:display()` would only remove links to set annotations. 
+   
 ### New in 0.8.1
 
 * In sources documents, `tei:relatedItem` has been removed. Instead, scan locations are identified by `tei:idno`, where `@type` indicates the archive that the ID belongs to. `archive.org` and `books.google.com` are supported archives. Generic archives can be pointed to by using `type="uri"` and `{page}` replaces the page number. 
