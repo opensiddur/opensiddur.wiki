@@ -11,21 +11,7 @@ $ chown -R exist:exist /usr/local/opensiddur
 ```console
 $ chmod -R g+rw /usr/local/opensiddur
 ```
-* Edit the wrapper script /usr/local/opensiddur/tools/wrapper/bin/exist.sh to set your RUN_AS_USER
-* Edit the wrapper configuration to set appropriate memory settings. To /usr/local/opensiddur/tools/wrapper/conf/wrapper.conf, add the following line (in the "Java additional parameters" section)
-```make
-wrapper.java.additional.7=-Xss16m
-```
-* and edit the line
-```make
- # Maximum Java Heap Size (in MB)
- wrapper.java.maxmemory=128
-```
-to use a higher value, such as 
-```make
- wrapper.java.maxmemory=1024
-```
-(The demo server uses 1768)
+* If your run user is not named `exist`, edit the wrapper script /usr/local/opensiddur/tools/wrapper/bin/exist.sh to set your RUN_AS_USER
 
 * Symbolic link the wrapper script into `/etc/init.d`
 ```console
