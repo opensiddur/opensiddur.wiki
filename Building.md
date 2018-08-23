@@ -119,6 +119,13 @@ This should install eXist into `installdir`, create xar-extension packages in th
 
 #Testing and use
 
+## Running at startup
+
+To run the database automatically on startup, use
+```console
+tools/yajsw/bin/installDaemon.sh
+```
+
 ## Database startup
 Once the installer is complete, the database can be started by running (assuming it's installed at /usr/local/opensiddur):
 ```console
