@@ -31,8 +31,9 @@ Version tag prefix? [] server-v
 Compiling the full source code assumes you have the following programming tools:
 * Basic UNIX utilities that are usually in the binutils package (cp, rm, a shell)
 * [git] (http://git-scm.com/) distributed revision control system. Version 1.8 or above is required.
-* A Java Development Kit [from Oracle] (http://www.oracle.com/technetwork/java/javase/downloads/index.html) or [OpenJDK] (http://openjdk.java.net), that supports Java 6, or above. OpenJDK 7 is recommended, and most development on Open Siddur is done on OpenJDK 7.
-* [ant] (http://ant.apache.org/) build tool for Java
+* A Java Development Kit [from Oracle] (http://www.oracle.com/technetwork/java/javase/downloads/index.html) or [OpenJDK] (http://openjdk.java.net), that supports Java 8. Most development on Open Siddur is done on OpenJDK 8.
+* [ant] (http://ant.apache.org/) build tool
+* [Maven] (http://maven.apache.org) build tool
 * [curl] (http://curl.haxx.se/) command line HTTP client
 * [libxml2] (http://www.xmlsoft.org/downloads.html) (for xmllint and xsltproc); and a [Perl] (http://www.perl.org/) programming environment are expected to be on most development systems, or are easily downloadable. 
 
