@@ -1,36 +1,64 @@
-These instructions should work for Debian, Ubuntu, and other Debian derivatives. For other Linux systems and Windows, there are other procedures. Before starting here, be sure to read [[Building]].
+These instructions show how to start from scratch and build a server on Google Cloud Platform running Debian Linux (the host we use for our server). The script is not fully automated.
 
-To start eXist at bootup:
-* Make a new user/group for eXist to run as:
-$ sudo /sbin/adduser exist exist
-* Change ownership of exist to that user (note: changing ownership should be done ''before'' you start the database the first time)
-```console
-$ chown -R exist:exist /usr/local/opensiddur
-```
-* Make the exist group able to read and write all files in eXist:
-```console
-$ chmod -R g+rw /usr/local/opensiddur
-```
-* If your run user is not named `exist`, edit the wrapper script /usr/local/opensiddur/tools/wrapper/bin/exist.sh to set your RUN_AS_USER
+#Installation
+What you do on your machine is marked `local$`, on the server is marked `server$`.
 
-* Symbolic link the wrapper script into `/etc/init.d`
 ```console
- $ ln -s /usr/local/opensiddur/tools/wrapper/bin/exist.sh /etc/init.d/exist
+local$ gcloud beta compute --project=[PROJECT NAME] instances create [INSTANCE NAME] --zone=[ZONE] --machine-type=n1-standard-1 --network=default --network-tier=PREMIUM --maintenance-policy=MIGRATE --service-account=[ACCOUNT]@developer.gserviceaccount.com --scopes=https://www.googleapis.com/auth/devstorage.read_only,https://www.googleapis.com/auth/logging.write,https://www.googleapis.com/auth/monitoring.write,https://www.googleapis.com/auth/servicecontrol,https://www.googleapis.com/auth/service.management.readonly,https://www.googleapis.com/auth/trace.append --tags=http-server,https-server --image=debian-9-stretch-v20180820 --image-project=debian-cloud --boot-disk-size=10GB --boot-disk-type=pd-standard --boot-disk-device-name=[INSTANCE NAME]
+local$ gcloud compute ssh [INSTANCE NAME] --zone [ZONE]
+server$ sudo useradd -c "eXist db"  exist
+server$ sudo usermod -a -G staff,exist $USER
+server$ logout
+local$ gcloud compute ssh [INSTANCE NAME] --zone [ZONE]
+server$ mkdir src
+server$ cd src
+server$ sudo apt install -y git maven openjdk-8-jdk ant curl libxml2 libxml2-utils texlive-xetex nginx
+server$ git clone git://github.com/opensiddur/opensiddur.git
+server$ cd opensiddur
+server$ git checkout master # or whatever branch you want to run
+server$ export SRC=$HOME/src/opensiddur
+server$ sudo ln -s $SRC/lib/jing /usr/local/bin/
+server$ sudo ln -s $SRC/lib/trang /usr/local/bin/
+server$ sudo ln -s $SRC/lib/saxon /usr/local/bin/
+server$ sudo ln -s $SRC/lib/absolutize /usr/local/bin/
+server$ sudo ln -s $SRC/lib/tei/Roma/roma2.sh /usr/local/bin/roma2
+server$ cp build.properties local.build.properties
+# at this point, you should edit the admin password and max.memory in local.build.properties
+
+# if you have a database backup to restore:
+local$ gcloud beta compute scp ~/Downloads/exist-backup.tar.gz [INSTANCE]:. --zone [ZONE] 
+server$ pushd /tmp 
+server$ tar zxvf ~/exist-backup.tar.gz
+server$ popd
+server$ ant autodeploy-with-restore
+server$ sudo chown -R exist:exist /usr/local/opensiddur
+server$ sudo -u exist /usr/local/opensiddur/bin/startup.sh
+# when the install is finished, press ^C to kill the server
+server$ cd /usr/local/opensiddur
+server$ echo -e "Y\nexist\nY\nn" | sudo tools/yajsw/bin/installDaemon.sh
+server$ sudo systemctl start eXist-db
+server$ cd /usr/local
+server$ git clone https://github.com/opensiddur/opensiddur-client.git
+server$ cd opensiddur-client
+server$ git checkout release/[current]
+server$  cp /usr/local/opensiddur-client/conf/nginx-dev.conf.tmpl /usr/local/opensiddur-client/conf/nginx-dev.conf
+# at this point, edit /usr/local/opensiddur-client/conf/nginx-dev.conf wherever it says CHANGE
+# Things we had to change: 
+# server_name app.jewishliturgy.org;
+# root /usr/local/opensiddur-client;
+# proxy_pass http://app.jewishliturgy.org:8080;
+server$ sudo ln -s  /usr/local/opensiddur-client/conf/nginx-dev.conf /etc/nginx/sites-enabled
+server$ sudo /etc/init.d/nginx restart
 ```
-* Add the wrapper script to /etc/rc?.d using /usr/sbin/update-rc.d
-```console
- /usr/sbin/update-rc.d exist start 20 2 3 4 5 . stop 80 0 1 6 .
-```
-* If you want your user login to be able to modify eXist's configuration, add yourself to the `exist` group
 
 #Database start-up
 ```console
-$ /etc/init.d/exist start
+$ sudo systemctl start eXist-db
 ```
 
 #Database shut-down
 ```console
-$ /etc/init.d/exist stop
+$ sudo systemctl stop eXist-db
 ```
 
 # Automated daily backups
