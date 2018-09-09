@@ -41,13 +41,12 @@ server$ cd /usr/local
 server$ git clone https://github.com/opensiddur/opensiddur-client.git
 server$ cd opensiddur-client
 server$ git checkout release/[current]
-server$  cp /usr/local/opensiddur-client/conf/nginx-dev.conf.tmpl /usr/local/opensiddur-client/conf/nginx-dev.conf
-# at this point, edit /usr/local/opensiddur-client/conf/nginx-dev.conf wherever it says CHANGE
-# Things we had to change: 
-# server_name app.jewishliturgy.org;
-# root /usr/local/opensiddur-client;
-# proxy_pass http://app.jewishliturgy.org:8080;
-server$ sudo ln -s  /usr/local/opensiddur-client/conf/nginx-dev.conf /etc/nginx/sites-enabled
+server$ sudo ln -s  /usr/local/opensiddur-server/setup/nginx-dev.conf /etc/nginx/sites-enabled
+server$ put clean-exist-backups.sh into /etc/cron.daily
+server$ apt-get update
+server$ sudo apt-get install -y python-certbot-nginx -t stretch-backports
+server$ sudo certbot --authenticator webroot --installer nginx
+# Put this in /etc/cron.daily: certbot renew
 server$ sudo /etc/init.d/nginx restart
 ```
 
