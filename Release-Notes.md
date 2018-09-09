@@ -34,6 +34,7 @@ API documentation is in the source code at `opensiddur-server/src/api`. The func
 ### New in 0.11.0
  * This release is to upgrade the eXist backend to v4.3.1 from v2.2.0 and to upgrade other backend libraries such as Hebmorph. The code is not backwards compatible to older versions of the database.
  * For an important issue with testing, see issue #156
+ * Change server defaults to use HTTPS instead of HTTP
 
 ### New in 0.10.2
  * Outlining feature schema and API. Outlining allows you to select which files will be included in other files, then automatically generate the hierarchy including files by "executing" the outline.
