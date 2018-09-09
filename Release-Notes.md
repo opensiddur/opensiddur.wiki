@@ -24,7 +24,7 @@ If you're upgrading from a previous version, follow the instructions to use `ant
 ##User interfaces
 Version 0.11.0 is a server-only release. The available user interfaces are:
  * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client.
- * the [transliteration demo] (http://app.opensiddur.org/exist/apps/opensiddur-demos/translit/index.html). 
+ * the [transliteration demo] (https://app.opensiddur.org/apps/opensiddur-demos/translit/index.html). 
 
 Please help us develop a user interface that supports our full feature set. We need your help to make it happen faster!
 
