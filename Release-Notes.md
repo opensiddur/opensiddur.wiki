@@ -2,7 +2,7 @@
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
-You may also try the demo as a service at http://app.opensiddur.org/api
+You may also try the demo as a service at https://app.opensiddur.org/api
 
 ##Upgrade path
 Version 0.7.3 is the first version to provide an upgrade path from previous releases. Upgrades to version 0.8.1 follow the same path. To upgrade, shut down the database and run:
@@ -138,7 +138,7 @@ A future version will schedule caching of resources at save time.
 * Conditional data API: a new API and XML schema for documents that define the expression of conditions when text should be included or excluded.
 * Additional code changes from 0.6.3 to account for changes to the eXist 2.0 function modules APIs.
 * Using git flow for organizing the git repository/source control. 
-* Access to the eXist 2.0 dashboard and online documentation pages: To generate the documentation in your local installation, go to http://localhost:8080/apps/dashboard/index.html and log in using the username "admin" and the admin password you selected at installation. Then, go to the "Function documentation" app and press "regenerate" ; You can also see the documentation at http://dev.jewishliturgy.org/apps/fundocs . The modules with URIs beginning http://jewishliturgy.org/api are the API modules.
+* Access to the eXist 2.0 dashboard and online documentation pages: To generate the documentation in your local installation, go to http://localhost:8080/apps/dashboard/index.html and log in using the username "admin" and the admin password you selected at installation. Then, go to the "Function documentation" app and press "regenerate" ; You can also see the documentation at https://app.opensiddur.org/apps/fundocs . The modules with URIs beginning http://jewishliturgy.org/api are the API modules.
 
 ### New in 0.6.3
 * Translation Linkage API: a new API and XML schema for translation linkages/any parallel text.
