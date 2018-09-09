@@ -1,4 +1,4 @@
-#Server version 0.10.2
+# Server version 0.11.0
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
@@ -22,7 +22,7 @@ Run a clean install, following the usual instructions in [[Building]].
 If you're upgrading from a previous version, follow the instructions to use `ant autodeploy-with-restore` instead of `ant autodeploy`.
 
 ##User interfaces
-Version 0.10.2 is a server-only release. The available user interfaces are:
+Version 0.11.0 is a server-only release. The available user interfaces are:
  * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client.
  * the [transliteration demo] (http://app.opensiddur.org/exist/apps/opensiddur-demos/translit/index.html). 
 
@@ -30,6 +30,10 @@ Please help us develop a user interface that supports our full feature set. We n
 
 ##Supported APIs:
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
+
+### New in 0.11.0
+ * This release is to upgrade the eXist backend to v4.3.1 from v2.2.0 and to upgrade other backend libraries such as Hebmorph. The code is not backwards compatible to older versions of the database.
+ * For an important issue with testing, see issue #156
 
 ### New in 0.10.2
  * Outlining feature schema and API. Outlining allows you to select which files will be included in other files, then automatically generate the hierarchy including files by "executing" the outline.
