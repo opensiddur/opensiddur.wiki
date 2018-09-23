@@ -173,3 +173,6 @@ A future version will schedule caching of resources at save time.
 * User management
 * Group management
 * Session-based login
+
+# Develop branch (next release, in progress)
+* Upgrade to eXist 4.40, closes #162
