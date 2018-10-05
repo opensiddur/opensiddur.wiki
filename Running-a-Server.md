@@ -78,10 +78,10 @@ Uncomment/add the following to the `scheduler` section of conf.xml to run a back
 The automated daily backups will pile up in the output directory. To remove backups more than 2 weeks old, run this script through cron:
 ```bash
 #!/bin/sh
-find /usr/local/opensiddur/webapp/WEB-INF/data/export \
+find /usr/local/opensiddur/webapp/WEB-INF/data/export/full* \
+  -maxdepth 0 \
   -type d \
   -not -newermt `date -d "14 days ago" +%Y%m%d` \
-  -name "full*" \
   -execdir rm -fr {} \;
 
 ```
