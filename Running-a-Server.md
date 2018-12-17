@@ -84,6 +84,11 @@ find /usr/local/opensiddur/webapp/WEB-INF/data/export/full* \
   -not -newermt `date -d "14 days ago" +%Y%m%d` \
   -execdir rm -fr {} \;
 
+find /usr/local/opensiddur/webapp/WEB-INF/data/export/report* \
+  -maxdepth 0 \
+  -type d \
+  -not -newermt `date -d "14 days ago" +%Y%m%d` \
+  -execdir rm -fr {} \;
 ```
 
 #Running Cross-Origin Resource Sharing
