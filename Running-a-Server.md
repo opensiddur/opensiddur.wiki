@@ -12,7 +12,7 @@ server$ logout
 local$ gcloud compute ssh [INSTANCE NAME] --zone [ZONE]
 server$ mkdir src
 server$ cd src
-server$ sudo apt install -y git maven openjdk-8-jdk ant curl libxml2 libxml2-utils texlive-xetex nginx
+server$ sudo apt install -y git maven openjdk-8-jdk ant curl libxml2 libxml2-utils texlive-xetex nginx python-lxml
 server$ git clone git://github.com/opensiddur/opensiddur.git
 server$ cd opensiddur
 server$ git checkout master # or whatever branch you want to run
@@ -25,10 +25,22 @@ server$ sudo ln -s $SRC/lib/tei/Roma/roma2.sh /usr/local/bin/roma2
 server$ cp build.properties local.build.properties
 # at this point, you should edit the admin password and max.memory in local.build.properties
 
-# if you have a database backup to restore:
-local$ gcloud beta compute scp ~/Downloads/exist-backup.tar.gz [INSTANCE]:. --zone [ZONE] 
-server$ pushd /tmp 
-server$ tar zxvf ~/exist-backup.tar.gz
+# to get a database backup
+local$ gcloud beta compute ssh [OLD_INSTANCE]
+old_server$ cd ~/src/opensiddur
+old_server$ sudo service eXist-db stop
+old_server$ sudo -u exist bash
+old_server$ ant backup-for-upgrade
+old_server$ cd /tmp
+old_server$ tar zcvf exist-backup.tar.gz exist-backup/
+old_server$ exit
+old_server$ sudo service eXist-db start
+
+# if you have a database backup to restore: 
+local$ gcloud beta compute scp [OLD_INSTANCE]:/tmp/exist-backup.tar.gz /tmp
+local$ gcloud beta compute scp /tmp/exist-backup.tar.gz [INSTANCE]:/tmp 
+server$ pushd /tmp
+server$ tar zxvf /tmp/exist-backup.tar.gz
 server$ popd
 server$ ant autodeploy-with-restore
 server$ sudo chown -R exist:exist /usr/local/opensiddur
