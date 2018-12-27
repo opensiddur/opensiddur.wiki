@@ -54,7 +54,7 @@ server$ git clone https://github.com/opensiddur/opensiddur-client.git
 server$ cd opensiddur-client
 server$ git checkout release/[current]
 server$ sudo ln -s  /usr/local/opensiddur-server/setup/nginx-dev.conf /etc/nginx/sites-enabled
-server$ put clean-exist-backups.sh into /etc/cron.daily
+server$ # put clean-exist-backups into /etc/cron.daily
 server$ apt-get update
 server$ sudo apt-get install -y python-certbot-nginx -t stretch-backports
 server$ sudo certbot --authenticator webroot --installer nginx
