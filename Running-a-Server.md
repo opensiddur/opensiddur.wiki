@@ -17,11 +17,6 @@ server$ git clone git://github.com/opensiddur/opensiddur.git
 server$ cd opensiddur
 server$ git checkout master # or whatever branch you want to run
 server$ export SRC=$HOME/src/opensiddur
-server$ sudo ln -s $SRC/lib/jing /usr/local/bin/
-server$ sudo ln -s $SRC/lib/trang /usr/local/bin/
-server$ sudo ln -s $SRC/lib/saxon /usr/local/bin/
-server$ sudo ln -s $SRC/lib/absolutize /usr/local/bin/
-server$ sudo ln -s $SRC/lib/tei/Roma/roma2.sh /usr/local/bin/roma2
 server$ cp build.properties local.build.properties
 # at this point, you should edit the admin password and max.memory in local.build.properties
 
