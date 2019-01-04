@@ -43,34 +43,6 @@ Under Apple Mac OS X, the [XCode development kit] (http://developer.apple.com/to
 
 Under Microsoft Windows, you can get a Unix-like development environment from [Cygwin] (http://www.cygwin.com/). Note that the build process is not yet working on Cygwin. Unless you want to struggle (and if you do, tell us how you did it!), a real Unix or Linux environment (even a Linux VM) is much preferred.
 
-##Additional setup
-
-**Symbolic link** (do not copy) the following files to somewhere in the path (note: all paths are relative to the source code root).  These files must be in the same directory as their jar.
-* lib/jing
-* lib/trang
-* lib/saxon
-* lib/absolutize
-* lib/tei/Roma/roma2.sh (to roma2)
-
-For example, assuming your OpenSiddur code is in the directory `$SRC` and the path directory is `/usr/local/bin`: 
-```console
-$ ln -s $SRC/lib/trang /usr/local/bin/trang
-```
-You may need to have root access (or use `sudo` to gain root access) to write to `/usr/local`.
-
-On single-user desktop installations, `/usr/local` can be made writable to the primary user. If you cannot use `/usr/local`, then use a bin directory in your home.
-
-## Workaround for missing LaTeX
-You can find out if you have a LaTeX installation that includes XeLaTeX by:
-```console
-$ which xelatex
-```
-
-If nothing is returned, then symbolic link $src/lib/fake-xelatex:
-```console
-$ ln -s $SRC/lib/fake-xelatex /usr/local/bin/xelatex
-```
-
 #Installation
 
 We assume that you have downloaded our sources from our git repository. Unless otherwise noted, all commands should be run from the root of the source code branch in your working copy. All active development is taking place in the `develop` branch. The last released copy is included in the `master` branch.
