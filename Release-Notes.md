@@ -1,4 +1,10 @@
-# Server version 0.12.0
+# Server version 0.12.1 (preproduction)
+
+This is a maintenance release, which includes:
+ * Upgrade to eXist 4.6.1
+ * Daily backup of the entire database to Google Cloud Storage (issue #186)
+
+# Server version 0.12.0 (production)
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
