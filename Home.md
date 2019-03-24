@@ -2,7 +2,6 @@
  * [[Building]]: Instructions on how to build from source
    * [[Release notes]] for the latest version
  * [[Running a server]]: Instructions on how to run a server like the one at http://db-dev.jewishliturgy.org/api
-   * ... and the [[release procedure]] followed before a new version is placed on the server.
  * [[Intro to hacking]]: About the codebase
    * [[Intro to hacking the API]]: A basic introduction to the API codebase
    * [[Intro to hacking the transforms]]: A basic introduction to the transforms codebase
