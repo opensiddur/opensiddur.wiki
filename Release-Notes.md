@@ -1,34 +1,14 @@
-# Server version 0.12.1 (preproduction)
+# Server version 0.12.2 (preproduction)
+Currently under development. See [the issue tracker](https://github.com/opensiddur/opensiddur/milestone/24) for details of what will be expected.
 
-This is a maintenance release, which includes:
- * Upgrade to eXist 4.6.1
- * Daily backup of the entire database to Google Cloud Storage (issue #186)
-
-# Server version 0.12.0 (production)
+# Server version 0.12.1 (production)
 
 ##Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
 You may also try the demo as a service at https://app.opensiddur.org/api
 
-##Upgrade path
-Version 0.7.3 is the first version to provide an upgrade path from previous releases. Upgrades to version 0.8.1 follow the same path. To upgrade, run:
-```console
-$ ant backup-for-upgrade
-```
-which assumes that the `/tmp` directory is available. If it is not, you must first edit `local.build.properties` and add a `backup.directory` parameter to point to the directory where you want the backup to go. The default is `/tmp/exist-backup`.
-
-If you're upgrading from a version before 0.7.4, you need to run:
-```console
-$ git submodule sync
-```
-before any other parts of the installation.
-
-Run a clean install, following the usual instructions in [[Building]].
-
-If you're upgrading from a previous version, follow the instructions to use `ant autodeploy-with-restore` instead of `ant autodeploy`.
-
 ##User interfaces
-Version 0.12.0 is a server-only release. The available user interfaces are:
+Version 0.12.1 is a server-only release. The available user interfaces are:
  * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client.
  * the [transliteration demo] (https://app.opensiddur.org/apps/opensiddur-demos/translit/index.html). 
 
@@ -36,6 +16,12 @@ Please help us develop a user interface that supports our full feature set. We n
 
 ##Supported APIs:
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
+
+### New in 0.12.1
+
+This is a maintenance release, which includes:
+ * Upgrade to eXist 4.6.1
+ * Daily backup of the entire database to Google Cloud Storage (issue #186)
 
 ### New in 0.12.0
  * Releases are now controlled by a CI/CD pipeline using [Travis CI](http://travis-ci.com) and deploying to [Google Cloud](http://cloud.google.com). See [Project:CICD tickets](https://github.com/opensiddur/opensiddur/labels/Project%3ACICD)
