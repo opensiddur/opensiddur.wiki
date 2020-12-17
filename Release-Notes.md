@@ -1,11 +1,19 @@
-# Server version 0.12.2 (preproduction)
-Currently under development. See [the issue tracker](https://github.com/opensiddur/opensiddur/milestone/24) for details of what will be expected.
-
-# Server version 0.12.1 (production)
-
-##Installation
+#Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
 You may also try the demo as a service at https://app.opensiddur.org/api
+
+# Server version 0.13.0 (production)
+This version includes all fixes originally scheduled for [v0.12.2](https://github.com/opensiddur/opensiddur/milestone/24?closed=1) in addition to major changes for [v0.13.0](https://github.com/opensiddur/opensiddur/milestone/26?closed=1).
+
+Notable are these major changes:
+* Runs on eXist 4.7.1 (the latest in the 4.x series)
+* XQuery and XUpdate requests will no longer be allowed via the REST interface in production servers (#179)
+* The internal naming scheme of resources has changed significantly and is now more consistent between all data types (#173)
+* There is a new document index to speed up document lookups by name and translations between API names of resources and resource names.
+* Code testing is now moving to a new framework based on ScalaTest. This avoids a number of issues with both on-database testing frameworks, including non-extensibility and issues where certain errors would cause test failures to be unreported. Most, but not all, tests have been migrated.
+* There are breaking schema changes. The UI app at [app.opensiddur.org](https://app.opensiddur.org) will no longer be supported.
+A new (read-only, for now) [compiler](https://github.com/opensiddur/opensiddur-compiler) is coming soon.
+# Server version 0.12.1 
 
 ##User interfaces
 Version 0.12.1 is a server-only release. The available user interfaces are:
