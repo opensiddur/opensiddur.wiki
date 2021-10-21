@@ -2,7 +2,17 @@
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
 You may also try the demo as a service at https://app.opensiddur.org/api
 
-# Server version 0.13.0 (production)
+# Server version 0.13.1 (production)
+This is a maintenance release, where most of the changes were internal.
+
+New features:
+* A new validation API has been added, allowing REST POST requests to be used to validate a document as if it had been PUT or POSTed into the database.
+
+RTB changes:
+* CI/CD has been changed from Travis CI to Github actions.
+* All tests have been consolidated from the 3 prior test suites (Legacy XML, XQSuite, Scala) to the Scala testing framework.
+
+### New in 0.13.0 
 This version includes all fixes originally scheduled for [v0.12.2](https://github.com/opensiddur/opensiddur/milestone/24?closed=1) in addition to major changes for [v0.13.0](https://github.com/opensiddur/opensiddur/milestone/26?closed=1).
 
 Notable are these major changes:
