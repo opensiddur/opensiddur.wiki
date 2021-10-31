@@ -1,4 +1,4 @@
-#Installation
+# Installation
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
 You may also try the demo as a service at https://app.opensiddur.org/api
 
@@ -12,7 +12,7 @@ Maintenance:
 * Removal of stale ssh keys from Google Cloud whenever a release is made
 * Running VMs now auto-update
 
-# Server version 0.13.1
+### New in 0.13.1
 This is a maintenance release, where most of the changes were internal.
 
 New features:
@@ -35,14 +35,12 @@ Notable are these major changes:
 A new (read-only, for now) [compiler](https://github.com/opensiddur/opensiddur-compiler) is coming soon.
 # Server version 0.12.1 
 
-##User interfaces
 Version 0.12.1 is a server-only release. The available user interfaces are:
  * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client.
  * the [transliteration demo] (https://app.opensiddur.org/apps/opensiddur-demos/translit/index.html). 
 
 Please help us develop a user interface that supports our full feature set. We need your help to make it happen faster!
 
-##Supported APIs:
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
 
 ### New in 0.12.1
