@@ -2,7 +2,17 @@
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
 You may also try the demo as a service at https://app.opensiddur.org/api
 
-# Server version 0.13.1 (production)
+# Server version 0.13.2 (production)
+
+New features:
+* Translation linkages API that allows finding what translations exist and which documents they link to.
+
+Maintenance:
+* Alerting for failed consistency checks (backups)
+* Removal of stale ssh keys from Google Cloud whenever a release is made
+* Running VMs now auto-update
+
+# Server version 0.13.1
 This is a maintenance release, where most of the changes were internal.
 
 New features:
