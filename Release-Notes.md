@@ -2,9 +2,9 @@
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
 You may also try the demo as a service at https://app.opensiddur.org/api
 
-# Server version 0.13.2 (production)
+# Server version 0.13.3 (production)
 
-Version 0.13.2 is a server-only release. The available user interfaces are:
+Version 0.13.3 is a server-only release. The available user interfaces are:
  * the [opensiddur-compiler](https://github.com/opensiddur/opensiddur-compiler) project, which implements a UI for viewing and compiling documents in the Open Siddur server.
  * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client. (*deprecated*)
  * the [transliteration demo] (https://app.opensiddur.org/apps/opensiddur-demos/translit/index.html). 
@@ -13,6 +13,13 @@ Please help us develop a user interface that supports our full feature set. We n
 
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
 
+### New in 0.13.3
+
+Maintenance:
+* Logging should always show the instance name in the log
+* Install from master-branch should automatically create ssh keys, otherwise, it will get stuck (bug fix)
+
+### New in 0.13.2
 
 New features:
 * Translation linkages API that allows finding what translations exist and which documents they link to.
