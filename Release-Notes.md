@@ -4,6 +4,16 @@ You may also try the demo as a service at https://app.opensiddur.org/api
 
 # Server version 0.13.2 (production)
 
+Version 0.13.2 is a server-only release. The available user interfaces are:
+ * the [opensiddur-compiler](https://github.com/opensiddur/opensiddur-compiler) project, which implements a UI for viewing and compiling documents in the Open Siddur server.
+ * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client. (*deprecated*)
+ * the [transliteration demo] (https://app.opensiddur.org/apps/opensiddur-demos/translit/index.html). 
+
+Please help us develop a user interface that supports our full feature set. We need your help to make it happen faster!
+
+API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
+
+
 New features:
 * Translation linkages API that allows finding what translations exist and which documents they link to.
 
@@ -33,15 +43,6 @@ Notable are these major changes:
 * Code testing is now moving to a new framework based on ScalaTest. This avoids a number of issues with both on-database testing frameworks, including non-extensibility and issues where certain errors would cause test failures to be unreported. Most, but not all, tests have been migrated.
 * There are breaking schema changes. The UI app at [app.opensiddur.org](https://app.opensiddur.org) will no longer be supported.
 A new (read-only, for now) [compiler](https://github.com/opensiddur/opensiddur-compiler) is coming soon.
-# Server version 0.12.1 
-
-Version 0.12.1 is a server-only release. The available user interfaces are:
- * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client.
- * the [transliteration demo] (https://app.opensiddur.org/apps/opensiddur-demos/translit/index.html). 
-
-Please help us develop a user interface that supports our full feature set. We need your help to make it happen faster!
-
-API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
 
 ### New in 0.12.1
 
