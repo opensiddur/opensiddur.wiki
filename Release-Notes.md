@@ -2,8 +2,7 @@
 Interested developers should follow the instructions at [[Building]] to download the source code from git. More information about how to read the source is being compiled at [[Intro to hacking]], along with the other Intro to hacking-style documents (see [[Home]]).
 You may also try the demo as a service at https://app.opensiddur.org/api
 
-# Server version 0.13.4 (production)
-
+# Server version 0.14.0
 Version 0.13.4 is a server-only release. The available user interfaces are:
  * the [opensiddur-compiler](https://github.com/opensiddur/opensiddur-compiler) project, which implements a UI for viewing and compiling documents in the Open Siddur server.
  * the [opensiddur-client] (https://github.com/opensiddur/opensiddur-client) project, which implements a minimum editing and compiling client. (*deprecated*)
@@ -12,6 +11,18 @@ Version 0.13.4 is a server-only release. The available user interfaces are:
 Please help us develop a user interface that supports our full feature set. We need your help to make it happen faster!
 
 API documentation is in the source code at `opensiddur-server/src/api`. The function documentation is also available online. See below.
+
+### New in 0.14.0 (Production)
+* Upgrade to eXist 6.0.1, bringing the backend database to the current released version.
+* Some bug fixes 
+* New command line client [`./python/os.py`](https://github.com/opensiddur/opensiddur/blob/develop/python/os.py). 
+  * Can operate most of the Open Siddur server APIs from the command line. To see options, use `./python/os.py -h`.
+  * Defaults operations to the pre-production (dev) server.
+* Change to schema: `tei:anchor` elements can:
+  * only be referenced externally if declared as `type=external`
+  * only be referenced once unless declared as `type=canonical`
+
+# Server version 0.13.4
 
 ### New in 0.13.4
 * Fix log4j vulnerability in eXist by upgrading to 4.8.0 and in testing by upgrading log4j directly (#227)
